@@ -214,7 +214,6 @@ export function OrderEntryForm({
       firstRender.current = false;
       return;
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reflect pending autosave in the UI
     setSaveState("dirty");
     if (!orderIdRef.current) {
       localStorage.setItem(NEW_DRAFT_KEY, JSON.stringify({ header, rows }));

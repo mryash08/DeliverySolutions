@@ -48,7 +48,8 @@ export function sumStatuses(byStatus: Partial<Record<OrderStatus, number>>, stat
 export type AllocationFilters = {
   statuses?: AllocationStatus[];
   q?: string;
-  since?: string;
+  /** Only allocations created within the last N hours. */
+  sinceHours?: number;
   supplierId?: string;
   needsReady?: boolean;
   limit?: number;
@@ -58,7 +59,7 @@ export async function listAllocations(filters: AllocationFilters = {}) {
   const supabase = await createClient();
   let query = supabase.from("allocation_overview").select("*").order("created_at", { ascending: false });
   if (filters.statuses?.length) query = query.in("status", filters.statuses);
-  if (filters.since) query = query.gte("created_at", filters.since);
+  if (filters.sinceHours) query = query.gte("created_at", new Date(Date.now() - filters.sinceHours * 3600_000).toISOString());
   if (filters.supplierId) query = query.eq("supplier_company_id", filters.supplierId);
   if (filters.q) {
     const q = filters.q.replace(/[%,()*]/g, " ").trim();

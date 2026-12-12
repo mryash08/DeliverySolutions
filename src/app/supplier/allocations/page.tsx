@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Order requests" };
 const VIEWS: Record<string, { title: string; filters: () => AllocationFilters }> = {
   new: {
     title: "New order requests (last 48 hours)",
-    filters: () => ({ statuses: ["PENDING"], since: new Date(Date.now() - 48 * 3600 * 1000).toISOString() }),
+    filters: () => ({ statuses: ["PENDING"], sinceHours: 48 }),
   },
   pending: { title: "Pending confirmation", filters: () => ({ statuses: ["PENDING"] }) },
   accepted: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useState } from "react";
+import { forwardRef, useId, useState } from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -28,6 +28,7 @@ export const ItemCombobox = forwardRef<
   }
 >(function ItemCombobox({ value, options, onChange, placeholder = "Select…", invalid, className, ...rest }, ref) {
   const [open, setOpen] = useState(false);
+  const listId = useId();
   const [search, setSearch] = useState("");
   const selected = options.find((o) => o.value === value);
 
@@ -45,6 +46,7 @@ export const ItemCombobox = forwardRef<
           type="button"
           role="combobox"
           aria-expanded={open}
+          aria-controls={listId}
           aria-invalid={invalid || undefined}
           className={cn(
             "flex h-9 w-full items-center justify-between gap-1 rounded-md border border-input bg-white px-2.5 text-left text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40 aria-invalid:border-destructive",
@@ -67,7 +69,7 @@ export const ItemCombobox = forwardRef<
           <ChevronsUpDown className="size-3.5 shrink-0 opacity-50" />
         </button>
       </PopoverTrigger>
-      <PopoverContent className="w-[--radix-popover-trigger-width] min-w-64 p-0">
+      <PopoverContent id={listId} className="w-(--radix-popover-trigger-width) min-w-64 p-0">
         <Command>
           <CommandInput placeholder="Search item…" value={search} onValueChange={setSearch} autoFocus />
           <CommandList>

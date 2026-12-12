@@ -10,10 +10,9 @@ import { requireRole } from "@/lib/auth/session";
 
 export default async function SupplierDashboard() {
   const session = await requireRole("SUPPLIER");
-  const since = new Date(Date.now() - 48 * 3600 * 1000).toISOString();
   const [counts, fresh, pending, upcoming, needsReady] = await Promise.all([
     countAllocationsByStatus(),
-    listAllocations({ statuses: ["PENDING"], since }),
+    listAllocations({ statuses: ["PENDING"], sinceHours: 48 }),
     listAllocations({ statuses: ["PENDING"], limit: 10 }),
     listPickups({ statuses: ["PENDING", "ASSIGNED"] }),
     listAllocations({ statuses: ["ACCEPTED", "PARTIALLY_ACCEPTED", "READY_FOR_PICKUP", "PARTIALLY_PICKED"], needsReady: true }),
