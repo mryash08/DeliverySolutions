@@ -455,7 +455,8 @@ select tests.check((select sum(pieces) filter (where movement_type = 'PICKED_UP'
 select tests.check((select received_pieces = 25 and completed_pieces = 24 and rejected_pieces = 1 and delivered_pieces = 24
                       from public.order_overview where id = tests.uid('order')),
                    'overview reconciles: 25 received = 24 delivered + 1 rejected');
-select tests.check((select count(*) >= 10 and bool_and(changed_by is not null) from public.order_status_history
+select tests.check((select count(*) >= 10 and bool_and(changed_by is not null and actor_name is not null and actor_company_name is not null)
+                      from public.order_status_history
                      where order_id = tests.uid('order')),
                    'every status change recorded with the user who caused it');
 reset role;

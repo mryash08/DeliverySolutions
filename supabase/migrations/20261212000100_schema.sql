@@ -287,6 +287,8 @@ create table public.allocation_events (
   pieces         integer,
   remarks        text,
   actor_id       uuid references public.user_profiles (id),
+  actor_name          text,
+  actor_company_name  text,
   created_at     timestamptz not null default now()
 );
 create index allocation_events_allocation_idx on public.allocation_events (allocation_id, created_at);
@@ -475,6 +477,8 @@ create table public.order_status_history (
   is_automatic  boolean not null default false,
   remarks       text,
   changed_by    uuid references public.user_profiles (id),
+  actor_name          text,
+  actor_company_name  text,
   created_at    timestamptz not null default now()
 );
 create index order_status_history_order_idx on public.order_status_history (order_id, created_at);

@@ -168,6 +168,40 @@ as $$
                and b.source_company_id = app_private.current_company_id()));
 $$;
 
+-- Snapshot of who performed a history entry (name + company at that moment),
+-- so every party can see "who changed it" without reading other companies' profiles.
+create or replace function app_private.stamp_actor()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_actor uuid;
+begin
+  v_actor := coalesce(to_jsonb(new) ->> 'changed_by', to_jsonb(new) ->> 'actor_id')::uuid;
+  v_actor := coalesce(v_actor, auth.uid());
+  if v_actor is not null and new.actor_name is null then
+    select p.full_name, c.name
+      into new.actor_name, new.actor_company_name
+      from public.user_profiles p
+      left join public.company_members m on m.user_id = p.id
+      left join public.companies c on c.id = m.company_id
+     where p.id = v_actor;
+    if new.actor_company_name is null and exists (
+         select 1 from public.user_profiles where id = v_actor and is_super_admin) then
+      new.actor_company_name := 'Platform administrator';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+create trigger order_status_history_stamp before insert on public.order_status_history
+  for each row execute function app_private.stamp_actor();
+create trigger allocation_events_stamp before insert on public.allocation_events
+  for each row execute function app_private.stamp_actor();
+
 grant execute on all functions in schema app_private to authenticated, service_role;
 
 -- -----------------------------------------------------------------------------
