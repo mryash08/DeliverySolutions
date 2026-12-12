@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import type { OrderStatus } from "@/lib/utils/status";
 import type { Database } from "@/types/database";
@@ -152,7 +153,7 @@ export type OrderDetail = {
 };
 
 /** Everything needed to render an order for the current user. RLS trims what each party can see. */
-export async function getOrderDetail(orderId: string): Promise<OrderDetail | null> {
+export const getOrderDetail = cache(async (orderId: string): Promise<OrderDetail | null> => {
   const supabase = await createClient();
   const { data: order } = await supabase.from("orders").select("*").eq("id", orderId).maybeSingle();
   if (!order) return null;
@@ -252,4 +253,4 @@ export async function getOrderDetail(orderId: string): Promise<OrderDetail | nul
     movements: movements.data ?? [],
     companies,
   };
-}
+});
