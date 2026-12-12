@@ -12,7 +12,8 @@
     "test:db": "bash scripts/test-db.sh",
     "db:start": "supabase start",
     "db:reset": "supabase db reset",
-    "gen:types": "supabase gen types typescript --local --schema public > src/types/database.ts && prettier --write src/types/database.ts"
+    "gen:types": "supabase gen types typescript --local --schema public > src/types/database.ts && prettier --write src/types/database.ts",
+    "test:e2e": "node e2e/workflow.e2e.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.14",

@@ -128,8 +128,8 @@ export function AllocationPanel({
         <div>
           <CardTitle>Supplier allocation</CardTitle>
           <CardDescription>
-            Split each line across one or more suppliers, or mark it as your own workshop stock. Suppliers only see their
-            own allocations.
+            Split each line across one or more suppliers, or mark it as your own workshop stock. Suppliers only see
+            their own allocations.
           </CardDescription>
         </div>
         {canAllocate && unallocatedTotal > 0 && (
@@ -204,9 +204,7 @@ export function AllocationPanel({
                             <Plus className="size-3" /> Allocate
                           </Button>
                         )}
-                        {canEdit && (item.unallocated_pieces ?? 0) > 0 && (
-                          <ShortCloseDialog item={item} />
-                        )}
+                        {canEdit && (item.unallocated_pieces ?? 0) > 0 && <ShortCloseDialog item={item} />}
                       </div>
                     </td>
                   </tr>,
@@ -431,12 +429,23 @@ function ShortCloseDialog({ item }: { item: OrderItemProgress }) {
           </DialogHeader>
           <div className="grid gap-3">
             <div className="grid gap-1.5">
-              <Label>Pieces to short close (max {max})</Label>
-              <Input inputMode="numeric" value={pieces} onChange={(e) => setPieces(e.target.value.replace(/\D/g, ""))} />
+              <Label htmlFor="allocation-pieces-to-short-close-ma">Pieces to short close (max {max})</Label>
+              <Input
+                id="allocation-pieces-to-short-close-ma"
+                inputMode="numeric"
+                value={pieces}
+                onChange={(e) => setPieces(e.target.value.replace(/\D/g, ""))}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Reason *</Label>
-              <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={2} maxLength={500} />
+              <Label htmlFor="allocation-reason">Reason *</Label>
+              <Textarea
+                id="allocation-reason"
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+                rows={2}
+                maxLength={500}
+              />
             </div>
           </div>
           <DialogFooter>

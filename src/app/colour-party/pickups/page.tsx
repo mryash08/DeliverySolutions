@@ -27,7 +27,11 @@ export default async function ColourPartyPickups({ searchParams }: PageProps<"/c
         }
       />
       <ListFilters placeholder="Search pickup number…" />
-      <PickupsTable rows={rows} basePath="/colour-party/orders" emptyTitle={received ? "Nothing picked up yet" : "No pickups to collect"} />
+      <PickupsTable
+        rows={rows}
+        basePath="/colour-party/orders"
+        emptyTitle={received ? "Nothing picked up yet" : "No pickups to collect"}
+      />
     </>
   );
 }

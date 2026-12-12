@@ -32,7 +32,10 @@ export default async function AdminAllocations({ searchParams }: PageProps<"/adm
           {
             name: "status",
             label: "Status",
-            options: (Object.keys(ALLOCATION_STATUS) as AllocationStatus[]).map((s) => ({ value: s, label: ALLOCATION_STATUS[s].label })),
+            options: (Object.keys(ALLOCATION_STATUS) as AllocationStatus[]).map((s) => ({
+              value: s,
+              label: ALLOCATION_STATUS[s].label,
+            })),
           },
           { name: "supplier", label: "Supplier", options: suppliers.map((s) => ({ value: s.id, label: s.name })) },
         ]}

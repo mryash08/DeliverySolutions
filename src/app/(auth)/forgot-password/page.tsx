@@ -28,7 +28,11 @@ export default function ForgotPasswordPage() {
             setPending(true);
             const result = await requestPasswordResetAction({ email });
             setPending(false);
-            setMessage(result.ok ? { ok: true, text: result.message ?? "Check your e-mail." } : { ok: false, text: result.error });
+            setMessage(
+              result.ok
+                ? { ok: true, text: result.message ?? "Check your e-mail." }
+                : { ok: false, text: result.error },
+            );
           }}
         >
           <div className="grid gap-1.5">
@@ -36,7 +40,13 @@ export default function ForgotPasswordPage() {
             <Input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
           </div>
           {message && (
-            <p className={message.ok ? "rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800" : "rounded-md bg-red-50 px-3 py-2 text-sm text-red-700"}>
+            <p
+              className={
+                message.ok
+                  ? "rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800"
+                  : "rounded-md bg-red-50 px-3 py-2 text-sm text-red-700"
+              }
+            >
               {message.text}
             </p>
           )}

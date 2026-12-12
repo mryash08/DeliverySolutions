@@ -87,5 +87,7 @@ export function AllocationsTable({
       cell: ({ row }) => <AllocationStatusBadge status={row.original.status} />,
     },
   ];
-  return <DataTable columns={columns} data={rows} empty={<EmptyState title={emptyTitle} description={emptyDescription} />} />;
+  return (
+    <DataTable columns={columns} data={rows} empty={<EmptyState title={emptyTitle} description={emptyDescription} />} />
+  );
 }

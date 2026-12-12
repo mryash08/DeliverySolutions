@@ -62,8 +62,8 @@ export function DeliveryPanel({
         <div>
           <CardTitle>Dispatch &amp; delivery</CardTitle>
           <CardDescription>
-            Finished material is dispatched to the window maker. Delivery is confirmed by the window maker, or by the driver
-            with the window maker&apos;s delivery code.
+            Finished material is dispatched to the window maker. Delivery is confirmed by the window maker, or by the
+            driver with the window maker&apos;s delivery code.
           </CardDescription>
         </div>
         {isColourParty && workable && dispatchable.length > 0 && (
@@ -106,7 +106,9 @@ export function DeliveryPanel({
                   <div className="flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-3 py-1.5">
                     <KeyRound className="size-4 text-primary" />
                     <div>
-                      <div className="text-[10px] font-medium text-muted-foreground uppercase">Delivery code — give to driver on receipt</div>
+                      <div className="text-[10px] font-medium text-muted-foreground uppercase">
+                        Delivery code — give to driver on receipt
+                      </div>
                       <div className="font-mono text-lg font-semibold tracking-[0.3em]">{d.otp}</div>
                     </div>
                     {workable && (
@@ -141,7 +143,9 @@ export function DeliveryPanel({
               </div>
               {(files.length > 0 || (d.status !== "CANCELLED" && (isWindowMaker || isColourParty))) && (
                 <div className="grid gap-2 border-t px-4 py-3">
-                  {files.length > 0 && <AttachmentList files={files} currentUserId={viewerUserId} currentCompanyId={viewerCompanyId} />}
+                  {files.length > 0 && (
+                    <AttachmentList files={files} currentUserId={viewerUserId} currentCompanyId={viewerCompanyId} />
+                  )}
                   {(isWindowMaker || isColourParty) && d.status !== "CANCELLED" && (
                     <AttachmentUploader
                       orderId={orderId}
@@ -217,27 +221,59 @@ function DispatchDialog({
             ))}
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="grid gap-1.5">
-                <Label>Driver</Label>
-                <Input value={form.driver} onChange={(e) => setForm({ ...form, driver: e.target.value })} maxLength={120} />
+                <Label htmlFor="delivery-p-driver">Driver</Label>
+                <Input
+                  id="delivery-p-driver"
+                  value={form.driver}
+                  onChange={(e) => setForm({ ...form, driver: e.target.value })}
+                  maxLength={120}
+                />
               </div>
               <div className="grid gap-1.5">
-                <Label>Phone</Label>
-                <Input inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} maxLength={20} />
+                <Label htmlFor="delivery-p-phone">Phone</Label>
+                <Input
+                  id="delivery-p-phone"
+                  inputMode="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  maxLength={20}
+                />
               </div>
               <div className="grid gap-1.5">
-                <Label>Vehicle</Label>
-                <Input value={form.vehicle} onChange={(e) => setForm({ ...form, vehicle: e.target.value })} maxLength={30} />
+                <Label htmlFor="delivery-p-vehicle">Vehicle</Label>
+                <Input
+                  id="delivery-p-vehicle"
+                  value={form.vehicle}
+                  onChange={(e) => setForm({ ...form, vehicle: e.target.value })}
+                  maxLength={30}
+                />
               </div>
               <div className="grid gap-1.5 sm:col-span-3">
-                <Label>Delivery address</Label>
-                <Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} maxLength={500} />
+                <Label htmlFor="delivery-p-delivery-address">Delivery address</Label>
+                <Input
+                  id="delivery-p-delivery-address"
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
+                  maxLength={500}
+                />
               </div>
               <div className="grid gap-1.5 sm:col-span-3">
-                <Label>Remarks</Label>
-                <Textarea value={form.remarks} onChange={(e) => setForm({ ...form, remarks: e.target.value })} rows={2} maxLength={500} />
+                <Label htmlFor="delivery-p-remarks">Remarks</Label>
+                <Textarea
+                  id="delivery-p-remarks"
+                  value={form.remarks}
+                  onChange={(e) => setForm({ ...form, remarks: e.target.value })}
+                  rows={2}
+                  maxLength={500}
+                />
               </div>
               <label className="flex items-center gap-2 text-sm sm:col-span-3">
-                <input type="checkbox" className="size-4 accent-primary" checked={otp} onChange={(e) => setOtp(e.target.checked)} />
+                <input
+                  type="checkbox"
+                  className="size-4 accent-primary"
+                  checked={otp}
+                  onChange={(e) => setOtp(e.target.checked)}
+                />
                 Require the window maker&apos;s delivery code (OTP) to confirm delivery
               </label>
             </div>
@@ -260,7 +296,10 @@ function DispatchDialog({
                       otp_required: otp,
                       remarks: form.remarks || undefined,
                       idempotencyKey: idem.current,
-                      items: lines.map((l) => ({ order_item_id: l.order_item_id, pieces: toInt(qty[l.order_item_id] ?? "") })),
+                      items: lines.map((l) => ({
+                        order_item_id: l.order_item_id,
+                        pieces: toInt(qty[l.order_item_id] ?? ""),
+                      })),
                     }),
                   { onSuccess: () => setOpen(false) },
                 )
@@ -298,8 +337,9 @@ function ConfirmDeliveryDialog({ delivery: d, needsOtp }: { delivery: DeliveryWi
           <div className="grid gap-3">
             {needsOtp && (
               <div className="grid gap-1.5">
-                <Label>Delivery code from the window maker *</Label>
+                <Label htmlFor="delivery-p-delivery-code-from-the-w">Delivery code from the window maker *</Label>
                 <Input
+                  id="delivery-p-delivery-code-from-the-w"
                   inputMode="numeric"
                   autoComplete="one-time-code"
                   value={otp}
@@ -309,12 +349,23 @@ function ConfirmDeliveryDialog({ delivery: d, needsOtp }: { delivery: DeliveryWi
               </div>
             )}
             <div className="grid gap-1.5">
-              <Label>Received by</Label>
-              <Input value={receiver} onChange={(e) => setReceiver(e.target.value)} maxLength={120} />
+              <Label htmlFor="delivery-p-received-by">Received by</Label>
+              <Input
+                id="delivery-p-received-by"
+                value={receiver}
+                onChange={(e) => setReceiver(e.target.value)}
+                maxLength={120}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Remarks</Label>
-              <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={2} maxLength={500} />
+              <Label htmlFor="delivery-p-remarks-2">Remarks</Label>
+              <Textarea
+                id="delivery-p-remarks-2"
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+                rows={2}
+                maxLength={500}
+              />
             </div>
           </div>
           <DialogFooter>

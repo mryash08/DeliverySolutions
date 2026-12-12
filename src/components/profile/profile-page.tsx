@@ -15,7 +15,10 @@ export async function ProfilePage({ session }: { session: AppSession }) {
   const s = (v: string | null | undefined) => v ?? "";
   return (
     <>
-      <PageHeader title="Company profile" description={`${session.company?.name} · ${COMPANY_TYPE_LABEL[session.company!.type]}`} />
+      <PageHeader
+        title="Company profile"
+        description={`${session.company?.name} · ${COMPANY_TYPE_LABEL[session.company!.type]}`}
+      />
       <div className="grid gap-5 lg:grid-cols-[1fr_380px]">
         <Card>
           <CardHeader>

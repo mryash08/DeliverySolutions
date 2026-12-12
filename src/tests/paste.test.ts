@@ -12,8 +12,14 @@ const sizes = [
 
 describe("Excel paste parsing", () => {
   it("splits tab, semicolon and comma separated text", () => {
-    expect(splitRows("a\tb\r\nc\td")).toEqual([["a", "b"], ["c", "d"]]);
-    expect(splitRows("a;b\nc;d")).toEqual([["a", "b"], ["c", "d"]]);
+    expect(splitRows("a\tb\r\nc\td")).toEqual([
+      ["a", "b"],
+      ["c", "d"],
+    ]);
+    expect(splitRows("a;b\nc;d")).toEqual([
+      ["a", "b"],
+      ["c", "d"],
+    ]);
     expect(splitRows('"a",b')).toEqual([["a", "b"]]);
   });
 
@@ -31,7 +37,11 @@ describe("Excel paste parsing", () => {
   });
 
   it("reports unknown items, unavailable sizes and bad numbers instead of guessing", () => {
-    const rows = parsePastedRows("Mystery\t60\t10\t5\nOuter Frame\t45\t10\t5\n2 Track Bottom\t60\t-1\t2.5", sections, sizes);
+    const rows = parsePastedRows(
+      "Mystery\t60\t10\t5\nOuter Frame\t45\t10\t5\n2 Track Bottom\t60\t-1\t2.5",
+      sections,
+      sizes,
+    );
     expect(rows[0].errors.join()).toMatch(/Unknown item/);
     expect(rows[1].errors.join()).toMatch(/not available in 45 mm/);
     expect(rows[2].errors).toEqual(expect.arrayContaining(["Invalid length", "Invalid pieces"]));

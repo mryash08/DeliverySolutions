@@ -29,7 +29,9 @@ export function runningFeet(line: Pick<CalcLine, "lengthFeet" | "pieces">): numb
 export function isCompleteLine(line: CalcLine): boolean {
   const length = toNumber(line.lengthFeet);
   const pieces = toNumber(line.pieces);
-  return Boolean(line.sectionId && line.sizeId && length > 0 && length <= 100 && Number.isInteger(pieces) && pieces > 0);
+  return Boolean(
+    line.sectionId && line.sizeId && length > 0 && length <= 100 && Number.isInteger(pieces) && pieces > 0,
+  );
 }
 
 export function orderTotals(lines: CalcLine[]) {

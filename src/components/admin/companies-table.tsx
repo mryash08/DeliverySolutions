@@ -29,13 +29,23 @@ export function CompaniesTable({ rows }: { rows: CompanyRow[] }) {
         </div>
       ),
     },
-    { id: "type", header: "Type", accessorKey: "company_type", cell: ({ row }) => COMPANY_TYPE_LABEL[row.original.company_type] },
+    {
+      id: "type",
+      header: "Type",
+      accessorKey: "company_type",
+      cell: ({ row }) => COMPANY_TYPE_LABEL[row.original.company_type],
+    },
     {
       id: "city",
       header: "Location",
       accessorFn: (c) => [c.city, c.state].filter(Boolean).join(", "),
     },
-    { id: "created", header: "Registered", accessorKey: "created_at", cell: ({ getValue }) => formatDate(getValue() as string) },
+    {
+      id: "created",
+      header: "Registered",
+      accessorKey: "created_at",
+      cell: ({ getValue }) => formatDate(getValue() as string),
+    },
     {
       id: "status",
       header: "Status",

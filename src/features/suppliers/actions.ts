@@ -4,7 +4,13 @@ import { z } from "zod";
 import { fromDb, ok } from "@/lib/utils/action";
 import { revalidateApp, runAction } from "@/lib/utils/server-action";
 import { reasonSchema } from "@/lib/validations/common";
-import { allocateSchema, rateSchema, readySchema, respondManySchema, respondSchema } from "@/lib/validations/allocations";
+import {
+  allocateSchema,
+  rateSchema,
+  readySchema,
+  respondManySchema,
+  respondSchema,
+} from "@/lib/validations/allocations";
 import type { Json } from "@/types/database";
 
 /** Window maker assigns quantities of bill lines to one or more suppliers (or own stock). */

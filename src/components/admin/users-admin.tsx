@@ -25,7 +25,13 @@ import { formatDate } from "@/lib/utils/format";
 type CompanyOpt = { id: string; name: string; type: string };
 const ROLES = ["OWNER", "MANAGER", "STAFF", "DRIVER"] as const;
 
-export function CreateUserButton({ companies, adminKeyConfigured }: { companies: CompanyOpt[]; adminKeyConfigured: boolean }) {
+export function CreateUserButton({
+  companies,
+  adminKeyConfigured,
+}: {
+  companies: CompanyOpt[];
+  adminKeyConfigured: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const empty = { email: "", fullName: "", phone: "", password: "", companyId: "", role: "STAFF", isSuperAdmin: false };
   const [form, setForm] = useState(empty);
@@ -52,24 +58,47 @@ export function CreateUserButton({ companies, adminKeyConfigured }: { companies:
           )}
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Full name *</Label>
-              <Input value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} maxLength={120} />
+              <Label htmlFor="users-admi-full-name">Full name *</Label>
+              <Input
+                id="users-admi-full-name"
+                value={form.fullName}
+                onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                maxLength={120}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>E-mail *</Label>
-              <Input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+              <Label htmlFor="users-admi-e-mail">E-mail *</Label>
+              <Input
+                id="users-admi-e-mail"
+                type="email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Phone</Label>
-              <Input inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} maxLength={20} />
+              <Label htmlFor="users-admi-phone">Phone</Label>
+              <Input
+                id="users-admi-phone"
+                inputMode="tel"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                maxLength={20}
+              />
             </div>
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Initial password * (min 8 characters)</Label>
-              <Input type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+              <Label htmlFor="users-admi-initial-password-min-8-c">Initial password * (min 8 characters)</Label>
+              <Input
+                id="users-admi-initial-password-min-8-c"
+                type="password"
+                autoComplete="new-password"
+                value={form.password}
+                onChange={(e) => setForm({ ...form, password: e.target.value })}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Company</Label>
+              <Label htmlFor="users-admi-company">Company</Label>
               <select
+                id="users-admi-company"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={form.companyId}
                 onChange={(e) => setForm({ ...form, companyId: e.target.value })}
@@ -83,8 +112,9 @@ export function CreateUserButton({ companies, adminKeyConfigured }: { companies:
               </select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Role in company</Label>
+              <Label htmlFor="users-admi-role-in-company">Role in company</Label>
               <select
+                id="users-admi-role-in-company"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={form.role}
                 onChange={(e) => setForm({ ...form, role: e.target.value })}
@@ -111,7 +141,13 @@ export function CreateUserButton({ companies, adminKeyConfigured }: { companies:
               Cancel
             </Button>
             <Button
-              disabled={pending || !adminKeyConfigured || !form.email || form.password.length < 8 || form.fullName.trim().length < 2}
+              disabled={
+                pending ||
+                !adminKeyConfigured ||
+                !form.email ||
+                form.password.length < 8 ||
+                form.fullName.trim().length < 2
+              }
               onClick={() => run(() => createUserAction(form), { onSuccess: () => setOpen(false) })}
             >
               {pending && <Loader2 className="animate-spin" />} Create user
@@ -142,8 +178,13 @@ function MembershipDialog({ user, companies }: { user: AdminUserRow; companies: 
           </DialogHeader>
           <div className="grid gap-3">
             <div className="grid gap-1.5">
-              <Label>Company</Label>
-              <select className="h-9 rounded-md border border-input bg-white px-2 text-sm" value={companyId} onChange={(e) => setCompanyId(e.target.value)}>
+              <Label htmlFor="users-admi-company-2">Company</Label>
+              <select
+                id="users-admi-company-2"
+                className="h-9 rounded-md border border-input bg-white px-2 text-sm"
+                value={companyId}
+                onChange={(e) => setCompanyId(e.target.value)}
+              >
                 <option value="">No company (remove membership)</option>
                 {companies.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -153,8 +194,13 @@ function MembershipDialog({ user, companies }: { user: AdminUserRow; companies: 
               </select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Role</Label>
-              <select className="h-9 rounded-md border border-input bg-white px-2 text-sm" value={role} onChange={(e) => setRole(e.target.value)}>
+              <Label htmlFor="users-admi-role">Role</Label>
+              <select
+                id="users-admi-role"
+                className="h-9 rounded-md border border-input bg-white px-2 text-sm"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+              >
                 {ROLES.map((r) => (
                   <option key={r} value={r}>
                     {r.toLowerCase()}
@@ -163,7 +209,12 @@ function MembershipDialog({ user, companies }: { user: AdminUserRow; companies: 
               </select>
             </div>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="size-4 accent-primary" checked={active} onChange={(e) => setActive(e.target.checked)} />
+              <input
+                type="checkbox"
+                className="size-4 accent-primary"
+                checked={active}
+                onChange={(e) => setActive(e.target.checked)}
+              />
               Membership active
             </label>
           </div>
@@ -188,7 +239,15 @@ function MembershipDialog({ user, companies }: { user: AdminUserRow; companies: 
   );
 }
 
-export function UsersTable({ rows, companies, currentUserId }: { rows: AdminUserRow[]; companies: CompanyOpt[]; currentUserId: string }) {
+export function UsersTable({
+  rows,
+  companies,
+  currentUserId,
+}: {
+  rows: AdminUserRow[];
+  companies: CompanyOpt[];
+  currentUserId: string;
+}) {
   const columns: DataColumn<AdminUserRow>[] = [
     {
       id: "name",
@@ -200,7 +259,9 @@ export function UsersTable({ rows, companies, currentUserId }: { rows: AdminUser
             {row.original.full_name || "—"}
             {row.original.is_super_admin && <ShieldCheck className="size-4 text-primary" aria-label="Super admin" />}
           </div>
-          <div className="text-xs text-muted-foreground">{[row.original.email, row.original.phone].filter(Boolean).join(" · ")}</div>
+          <div className="text-xs text-muted-foreground">
+            {[row.original.email, row.original.phone].filter(Boolean).join(" · ")}
+          </div>
         </div>
       ),
     },
@@ -221,12 +282,21 @@ export function UsersTable({ rows, companies, currentUserId }: { rows: AdminUser
           <span className="text-muted-foreground">—</span>
         ),
     },
-    { id: "created", header: "Created", accessorKey: "created_at", cell: ({ getValue }) => formatDate(getValue() as string) },
+    {
+      id: "created",
+      header: "Created",
+      accessorKey: "created_at",
+      cell: ({ getValue }) => formatDate(getValue() as string),
+    },
     {
       id: "status",
       header: "Status",
       accessorKey: "is_active",
-      cell: ({ row }) => <Badge variant={row.original.is_active ? "green" : "red"}>{row.original.is_active ? "active" : "disabled"}</Badge>,
+      cell: ({ row }) => (
+        <Badge variant={row.original.is_active ? "green" : "red"}>
+          {row.original.is_active ? "active" : "disabled"}
+        </Badge>
+      ),
     },
     {
       id: "actions",

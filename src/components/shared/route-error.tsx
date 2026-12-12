@@ -5,7 +5,15 @@ import Link from "next/link";
 import { AlertTriangle, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export function RouteError({ error, retry, homeHref = "/" }: { error: Error & { digest?: string }; retry: () => void; homeHref?: string }) {
+export function RouteError({
+  error,
+  retry,
+  homeHref = "/",
+}: {
+  error: Error & { digest?: string };
+  retry: () => void;
+  homeHref?: string;
+}) {
   useEffect(() => {
     console.error(error);
   }, [error]);

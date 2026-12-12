@@ -14,6 +14,10 @@ export function matchesSignature(bytes: Uint8Array, mimeType: string): boolean {
 }
 
 export function safeFileName(name: string): string {
-  const cleaned = name.normalize("NFKD").replace(/[^\w.\- ]+/g, "").trim().replace(/\s+/g, "_");
+  const cleaned = name
+    .normalize("NFKD")
+    .replace(/[^\w.\- ]+/g, "")
+    .trim()
+    .replace(/\s+/g, "_");
   return cleaned.slice(-120) || "file";
 }

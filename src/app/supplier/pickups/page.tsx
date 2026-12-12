@@ -14,7 +14,10 @@ export default async function SupplierPickups({ searchParams }: PageProps<"/supp
   const rows = await listPickups({ q: param(sp, "q") });
   return (
     <>
-      <PageHeader title="Pickups from your warehouse" description="Share the pickup code with the driver only when the material is handed over." />
+      <PageHeader
+        title="Pickups from your warehouse"
+        description="Share the pickup code with the driver only when the material is handed over."
+      />
       <ListFilters placeholder="Search pickup number…" />
       <PickupsTable rows={rows} basePath="/supplier/orders" emptyTitle="No pickups scheduled from your warehouse yet" />
     </>

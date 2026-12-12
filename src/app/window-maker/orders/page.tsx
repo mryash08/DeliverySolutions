@@ -55,7 +55,11 @@ export default async function WindowMakerOrders({ searchParams }: PageProps<"/wi
         delayedToggle
         selects={[
           ...(view ? [] : [{ name: "status", label: "Status", options: ORDER_STATUS_OPTIONS }]),
-          { name: "colourParty", label: "Colour party", options: colourParties.map((c) => ({ value: c.id, label: c.name })) },
+          {
+            name: "colourParty",
+            label: "Colour party",
+            options: colourParties.map((c) => ({ value: c.id, label: c.name })),
+          },
           { name: "supplier", label: "Supplier", options: suppliers.map((c) => ({ value: c.id, label: c.name })) },
           { name: "item", label: "Item", options: catalogue.sections.map((s) => ({ value: s.id, label: s.name })) },
         ]}

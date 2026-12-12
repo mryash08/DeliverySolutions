@@ -11,7 +11,10 @@ export default async function NewOrderPage() {
   const [{ sections, sizes }, colourParties] = await Promise.all([getCatalogue(), getCompanies("COLOUR_PARTY")]);
   return (
     <>
-      <PageHeader title="New order" description="Enter the bill lines: item, size (mm), length (feet) and pieces (Nug)." />
+      <PageHeader
+        title="New order"
+        description="Enter the bill lines: item, size (mm), length (feet) and pieces (Nug)."
+      />
       <OrderEntryForm
         sections={sections}
         sizes={sizes}

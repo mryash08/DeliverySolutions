@@ -27,7 +27,12 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
     <div className="grid gap-3">
       {unread.length > 0 && (
         <div className="flex justify-end">
-          <Button size="sm" variant="outline" disabled={pending} onClick={() => run(() => markNotificationsReadAction({}), { success: "All marked as read." })}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={pending}
+            onClick={() => run(() => markNotificationsReadAction({}), { success: "All marked as read." })}
+          >
             <CheckCheck /> Mark all {unread.length} as read
           </Button>
         </div>
@@ -47,7 +52,9 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
           );
           return (
             <li key={n.id} className={cn("relative px-4 py-3", !n.is_read && "bg-primary/5")}>
-              {!n.is_read && <span className="absolute top-4 left-1.5 size-2 rounded-full bg-primary" aria-label="Unread" />}
+              {!n.is_read && (
+                <span className="absolute top-4 left-1.5 size-2 rounded-full bg-primary" aria-label="Unread" />
+              )}
               {n.link ? (
                 <Link
                   href={n.link}

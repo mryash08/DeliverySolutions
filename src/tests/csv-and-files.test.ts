@@ -4,11 +4,14 @@ import { matchesSignature, safeFileName } from "@/features/attachments/file-sign
 
 describe("CSV export", () => {
   it("escapes quotes, commas and newlines and adds a BOM", () => {
-    const csv = toCsv([{ a: 'He said "hi"', b: "x,y", c: "line1\nline2" }], [
-      { header: "A", value: (r) => r.a },
-      { header: "B", value: (r) => r.b },
-      { header: "C", value: (r) => r.c },
-    ]);
+    const csv = toCsv(
+      [{ a: 'He said "hi"', b: "x,y", c: "line1\nline2" }],
+      [
+        { header: "A", value: (r) => r.a },
+        { header: "B", value: (r) => r.b },
+        { header: "C", value: (r) => r.c },
+      ],
+    );
     expect(csv.startsWith("﻿")).toBe(true);
     expect(csv).toContain('"He said ""hi"""');
     expect(csv).toContain('"x,y"');
@@ -16,10 +19,13 @@ describe("CSV export", () => {
   });
 
   it("neutralises spreadsheet formulas but keeps negative numbers", () => {
-    const csv = toCsv([{ v: "=HYPERLINK(1)", n: -5 }], [
-      { header: "V", value: (r) => r.v },
-      { header: "N", value: (r) => r.n },
-    ]);
+    const csv = toCsv(
+      [{ v: "=HYPERLINK(1)", n: -5 }],
+      [
+        { header: "V", value: (r) => r.v },
+        { header: "N", value: (r) => r.n },
+      ],
+    );
     expect(csv).toContain("'=HYPERLINK(1)");
     expect(csv).toMatch(/,-5$/);
   });

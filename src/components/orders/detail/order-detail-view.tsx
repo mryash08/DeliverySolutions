@@ -26,7 +26,9 @@ export async function OrderDetailView({ detail, viewer }: { detail: OrderDetail;
   const { order, overview, items } = detail;
   const suppliers = ctx.isWindowMaker ? await getCompanies("SUPPLIER") : [];
   const wmName = detail.companies[order.window_maker_company_id] ?? overview?.window_maker_name ?? "Window maker";
-  const cpName = order.colour_party_company_id ? (detail.companies[order.colour_party_company_id] ?? "—") : "Not selected";
+  const cpName = order.colour_party_company_id
+    ? (detail.companies[order.colour_party_company_id] ?? "—")
+    : "Not selected";
 
   const totals = {
     pieces: items.reduce((s, i) => s + (i.effective_pieces ?? 0), 0),
@@ -91,7 +93,10 @@ export async function OrderDetailView({ detail, viewer }: { detail: OrderDetail;
                     </div>
                     <div className="mt-0.5 text-lg font-semibold tabular-nums">
                       {formatNumber(s.value)}
-                      <span className="text-xs font-normal text-muted-foreground"> / {formatNumber(totals.pieces)}</span>
+                      <span className="text-xs font-normal text-muted-foreground">
+                        {" "}
+                        / {formatNumber(totals.pieces)}
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -105,7 +110,8 @@ export async function OrderDetailView({ detail, viewer }: { detail: OrderDetail;
             )}
             {order.status === "DELIVERED" && ctx.isWindowMaker && (
               <p className="flex items-center gap-2 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
-                <CheckCircle2 className="size-4" /> All finished material is delivered. Mark the order completed to close it.
+                <CheckCircle2 className="size-4" /> All finished material is delivered. Mark the order completed to
+                close it.
               </p>
             )}
           </CardContent>
@@ -148,7 +154,10 @@ export async function OrderDetailView({ detail, viewer }: { detail: OrderDetail;
                   <Detail label="Colour party" value={cpName} />
                   <Detail label="Customer / site" value={order.customer_name} />
                   <Detail label="Reference" value={order.reference} />
-                  <Detail label="Required by" value={order.required_by_date ? formatDate(order.required_by_date) : null} />
+                  <Detail
+                    label="Required by"
+                    value={order.required_by_date ? formatDate(order.required_by_date) : null}
+                  />
                   <Detail
                     label="Processing requested"
                     value={
@@ -268,6 +277,7 @@ export async function OrderDetailView({ detail, viewer }: { detail: OrderDetail;
                 allocationEvents={detail.allocationEvents}
                 movements={detail.movements}
                 items={items}
+                allocations={detail.allocations}
                 companies={detail.companies}
               />
             </CardContent>

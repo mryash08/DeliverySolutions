@@ -24,11 +24,23 @@ export default async function ColourPartyDashboard() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">
         <StatCard
           label="New processing orders"
-          value={s(["SUBMITTED", "SUPPLIER_REVIEW", "PARTIALLY_ACCEPTED", "REQUIRES_REALLOCATION", "SUPPLIER_CONFIRMED"])}
+          value={s([
+            "SUBMITTED",
+            "SUPPLIER_REVIEW",
+            "PARTIALLY_ACCEPTED",
+            "REQUIRES_REALLOCATION",
+            "SUPPLIER_CONFIRMED",
+          ])}
           icon={ClipboardList}
           href="/colour-party/orders?view=new"
         />
-        <StatCard label="Pickups to collect" value={openPickups.length} icon={Truck} tone="cyan" href="/colour-party/pickups" />
+        <StatCard
+          label="Pickups to collect"
+          value={openPickups.length}
+          icon={Truck}
+          tone="cyan"
+          href="/colour-party/pickups"
+        />
         <StatCard
           label="Awaiting receipt"
           value={pickups.length - openPickups.length}
@@ -36,11 +48,41 @@ export default async function ColourPartyDashboard() {
           tone="amber"
           href="/colour-party/pickups?view=received"
         />
-        <StatCard label="Processing queue" value={s(["PICKUP_IN_PROGRESS", "MATERIAL_RECEIVED"])} icon={Boxes} tone="gray" href="/colour-party/orders?view=queue" />
-        <StatCard label="Processing in progress" value={s(["PROCESSING"])} icon={PaintBucket} tone="purple" href="/colour-party/orders?view=processing" />
-        <StatCard label="Processing completed" value={s(["PROCESSING_COMPLETED"])} icon={CheckCircle2} tone="green" href="/colour-party/orders?view=completed" />
-        <StatCard label="Ready for delivery" value={s(["READY_FOR_DELIVERY"])} icon={Send} tone="green" href="/colour-party/orders?view=ready" />
-        <StatCard label="Out for delivery" value={dispatched.length} icon={Truck} tone="navy" href="/colour-party/deliveries" />
+        <StatCard
+          label="Processing queue"
+          value={s(["PICKUP_IN_PROGRESS", "MATERIAL_RECEIVED"])}
+          icon={Boxes}
+          tone="gray"
+          href="/colour-party/orders?view=queue"
+        />
+        <StatCard
+          label="Processing in progress"
+          value={s(["PROCESSING"])}
+          icon={PaintBucket}
+          tone="purple"
+          href="/colour-party/orders?view=processing"
+        />
+        <StatCard
+          label="Processing completed"
+          value={s(["PROCESSING_COMPLETED"])}
+          icon={CheckCircle2}
+          tone="green"
+          href="/colour-party/orders?view=completed"
+        />
+        <StatCard
+          label="Ready for delivery"
+          value={s(["READY_FOR_DELIVERY"])}
+          icon={Send}
+          tone="green"
+          href="/colour-party/orders?view=ready"
+        />
+        <StatCard
+          label="Out for delivery"
+          value={dispatched.length}
+          icon={Truck}
+          tone="navy"
+          href="/colour-party/deliveries"
+        />
       </div>
       <Card className="mt-5">
         <CardHeader>

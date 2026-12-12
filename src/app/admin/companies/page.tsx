@@ -21,12 +21,24 @@ export default async function CompaniesPage({ searchParams }: PageProps<"/admin/
       <PageHeader
         title="Companies"
         description={`${rows.length} compan${rows.length === 1 ? "y" : "ies"}`}
-        actions={<CompanyDialog trigger={<Button><Plus /> Add company</Button>} />}
+        actions={
+          <CompanyDialog
+            trigger={
+              <Button>
+                <Plus /> Add company
+              </Button>
+            }
+          />
+        }
       />
       <ListFilters
         placeholder="Search name, city, contact or phone…"
         selects={[
-          { name: "type", label: "Type", options: Object.entries(COMPANY_TYPE_LABEL).map(([value, label]) => ({ value, label })) },
+          {
+            name: "type",
+            label: "Type",
+            options: Object.entries(COMPANY_TYPE_LABEL).map(([value, label]) => ({ value, label })),
+          },
           {
             name: "status",
             label: "Status",

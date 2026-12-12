@@ -15,7 +15,10 @@ export default async function AdminPickups({ searchParams }: PageProps<"/admin/p
   const sp = await searchParams;
   const status = param(sp, "status");
   const [pickups, deliveries] = await Promise.all([
-    listPickups({ q: param(sp, "q"), statuses: status && status in PICKUP_STATUS ? [status as PickupStatus] : undefined }),
+    listPickups({
+      q: param(sp, "q"),
+      statuses: status && status in PICKUP_STATUS ? [status as PickupStatus] : undefined,
+    }),
     listDeliveries({ limit: 50 }),
   ]);
   return (
@@ -27,7 +30,10 @@ export default async function AdminPickups({ searchParams }: PageProps<"/admin/p
           {
             name: "status",
             label: "Status",
-            options: (Object.keys(PICKUP_STATUS) as PickupStatus[]).map((s) => ({ value: s, label: PICKUP_STATUS[s].label })),
+            options: (Object.keys(PICKUP_STATUS) as PickupStatus[]).map((s) => ({
+              value: s,
+              label: PICKUP_STATUS[s].label,
+            })),
           },
         ]}
       />

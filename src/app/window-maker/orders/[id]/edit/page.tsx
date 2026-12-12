@@ -45,7 +45,10 @@ export default async function EditOrderPage({ params }: PageProps<"/window-maker
 
   return (
     <>
-      <PageHeader title={`Edit ${order.order_number}`} description="Draft orders save automatically. Submit when the bill is complete." />
+      <PageHeader
+        title={`Edit ${order.order_number}`}
+        description="Draft orders save automatically. Submit when the bill is complete."
+      />
       <OrderEntryForm
         key={order.id}
         sections={sections}

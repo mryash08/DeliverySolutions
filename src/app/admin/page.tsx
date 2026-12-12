@@ -25,17 +25,60 @@ export default async function AdminDashboard() {
   const byType = (t: string) => companies.filter((c) => c.company_type === t && c.status === "ACTIVE").length;
   return (
     <>
-      <PageHeader title="Platform dashboard" description="Companies, users and live order activity across the platform." />
+      <PageHeader
+        title="Platform dashboard"
+        description="Companies, users and live order activity across the platform."
+      />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <StatCard label="Pending approvals" value={pending.length} icon={Building2} tone="amber" href="/admin/companies?status=PENDING" />
-        <StatCard label={COMPANY_TYPE_LABEL.WINDOW_MAKER + "s"} value={byType("WINDOW_MAKER")} icon={Building2} href="/admin/companies?type=WINDOW_MAKER" />
-        <StatCard label={COMPANY_TYPE_LABEL.SUPPLIER + "s"} value={byType("SUPPLIER")} icon={Building2} tone="cyan" href="/admin/companies?type=SUPPLIER" />
-        <StatCard label="Colour parties" value={byType("COLOUR_PARTY")} icon={Building2} tone="purple" href="/admin/companies?type=COLOUR_PARTY" />
+        <StatCard
+          label="Pending approvals"
+          value={pending.length}
+          icon={Building2}
+          tone="amber"
+          href="/admin/companies?status=PENDING"
+        />
+        <StatCard
+          label={COMPANY_TYPE_LABEL.WINDOW_MAKER + "s"}
+          value={byType("WINDOW_MAKER")}
+          icon={Building2}
+          href="/admin/companies?type=WINDOW_MAKER"
+        />
+        <StatCard
+          label={COMPANY_TYPE_LABEL.SUPPLIER + "s"}
+          value={byType("SUPPLIER")}
+          icon={Building2}
+          tone="cyan"
+          href="/admin/companies?type=SUPPLIER"
+        />
+        <StatCard
+          label="Colour parties"
+          value={byType("COLOUR_PARTY")}
+          icon={Building2}
+          tone="purple"
+          href="/admin/companies?type=COLOUR_PARTY"
+        />
         <StatCard label="Users" value={users.length} icon={Users} tone="gray" href="/admin/users" />
-        <StatCard label="Open orders" value={sumStatuses(orders.byStatus, ORDER_GROUPS.open)} icon={ClipboardList} href="/admin/orders" />
+        <StatCard
+          label="Open orders"
+          value={sumStatuses(orders.byStatus, ORDER_GROUPS.open)}
+          icon={ClipboardList}
+          href="/admin/orders"
+        />
         <StatCard label="Active pickups" value={pickups.length} icon={Truck} tone="cyan" href="/admin/pickups" />
-        <StatCard label="In processing" value={sumStatuses(orders.byStatus, ORDER_GROUPS.processing)} icon={Factory} tone="purple" href="/admin/orders?status=PROCESSING" />
-        <StatCard label="Delayed orders" value={orders.delayed} icon={AlertTriangle} tone="red" href="/admin/orders?delayed=1" />
+        <StatCard
+          label="In processing"
+          value={sumStatuses(orders.byStatus, ORDER_GROUPS.processing)}
+          icon={Factory}
+          tone="purple"
+          href="/admin/orders?status=PROCESSING"
+        />
+        <StatCard
+          label="Delayed orders"
+          value={orders.delayed}
+          icon={AlertTriangle}
+          tone="red"
+          href="/admin/orders?delayed=1"
+        />
       </div>
       {pending.length > 0 && (
         <Card className="mt-5">
@@ -55,7 +98,12 @@ export default async function AdminDashboard() {
           </Button>
         </CardHeader>
         <CardContent>
-          <OrdersTable rows={delayedOrders} basePath="/admin/orders" show={["windowMaker", "colourParty"]} emptyTitle="No delayed orders" />
+          <OrdersTable
+            rows={delayedOrders}
+            basePath="/admin/orders"
+            show={["windowMaker", "colourParty"]}
+            emptyTitle="No delayed orders"
+          />
         </CardContent>
       </Card>
     </>

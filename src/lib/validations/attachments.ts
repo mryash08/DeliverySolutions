@@ -30,10 +30,13 @@ export const uploadRequestSchema = z
     pickupBatchId: uuid.optional(),
     deliveryId: uuid.optional(),
   })
-  .refine((v) => {
-    const ext = v.fileName.split(".").pop()?.toLowerCase() ?? "";
-    return (ALLOWED_EXTENSIONS as readonly string[]).includes(ext);
-  }, { message: "File extension must be .jpg, .jpeg, .png or .pdf", path: ["fileName"] });
+  .refine(
+    (v) => {
+      const ext = v.fileName.split(".").pop()?.toLowerCase() ?? "";
+      return (ALLOWED_EXTENSIONS as readonly string[]).includes(ext);
+    },
+    { message: "File extension must be .jpg, .jpeg, .png or .pdf", path: ["fileName"] },
+  );
 
 export const registerAttachmentSchema = z.object({
   token: z.string().min(10),

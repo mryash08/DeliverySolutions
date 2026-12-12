@@ -24,7 +24,9 @@ export function SidebarNav({ role, onNavigate }: { role: AppRole; onNavigate?: (
       {NAVIGATION[role].map((section, i) => (
         <div key={i} className="flex flex-col gap-0.5">
           {section.title && (
-            <div className="px-2 pb-1 text-[11px] font-semibold tracking-wider text-sidebar-muted uppercase">{section.title}</div>
+            <div className="px-2 pb-1 text-[11px] font-semibold tracking-wider text-sidebar-muted uppercase">
+              {section.title}
+            </div>
           )}
           {section.items.map((item) => {
             const active = isActive(item, pathname, search);

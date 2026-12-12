@@ -16,7 +16,7 @@ export function useAction() {
   const inFlight = useRef(false);
 
   const run = useCallback(
-    async <T,>(
+    async <T>(
       action: () => Promise<ActionResult<T>>,
       opts: { success?: string; onSuccess?: (data: T) => void; refresh?: boolean; silent?: boolean } = {},
     ): Promise<ActionResult<T> | null> => {

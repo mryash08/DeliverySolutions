@@ -1,5 +1,11 @@
 import { ArrowRight, Boxes, History, Users } from "lucide-react";
-import type { AllocationEventRow, MovementRow, OrderItemProgress, StatusHistoryRow } from "@/features/orders/queries";
+import type {
+  AllocationEventRow,
+  AllocationOverview,
+  MovementRow,
+  OrderItemProgress,
+  StatusHistoryRow,
+} from "@/features/orders/queries";
 import { OrderStatusBadge, AllocationStatusBadge } from "@/components/shared/status-badges";
 import { formatDateTime, formatNumber } from "@/lib/utils/format";
 
@@ -25,15 +31,22 @@ export function HistoryFeed({
   allocationEvents,
   movements,
   items,
+  allocations = [],
   companies,
 }: {
   history: StatusHistoryRow[];
   allocationEvents: AllocationEventRow[];
   movements: MovementRow[];
   items: OrderItemProgress[];
+  allocations?: AllocationOverview[];
   companies: Record<string, string>;
 }) {
   const lineNo = new Map(items.map((i) => [i.order_item_id, i.line_no]));
+  const allocationById = new Map(allocations.map((a) => [a.id, a]));
+  const allocLabel = (id: string) => {
+    const a = allocationById.get(id);
+    return a ? `line #${a.line_no} · ${a.source === "OWN_STOCK" ? "own stock" : a.supplier_name}` : null;
+  };
   const entries: Entry[] = [
     ...history.map((row) => ({ kind: "status" as const, at: row.created_at, row })),
     ...allocationEvents.map((row) => ({ kind: "allocation" as const, at: row.created_at, row })),
@@ -71,7 +84,12 @@ export function HistoryFeed({
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="font-medium">{e.row.event.replaceAll("_", " ").toLowerCase()}</span>
                 {e.row.to_status && <AllocationStatusBadge status={e.row.to_status} />}
-                {e.row.pieces != null && <span className="text-muted-foreground">{formatNumber(e.row.pieces)} pcs</span>}
+                {e.row.pieces != null && (
+                  <span className="text-muted-foreground">{formatNumber(e.row.pieces)} pcs</span>
+                )}
+                {allocLabel(e.row.allocation_id) && (
+                  <span className="text-muted-foreground">· {allocLabel(e.row.allocation_id)}</span>
+                )}
               </div>
               {e.row.remarks && <p className="mt-0.5">{e.row.remarks}</p>}
             </div>
@@ -81,8 +99,12 @@ export function HistoryFeed({
               <span className="font-medium">{MOVEMENT_LABEL[e.row.movement_type]}</span>{" "}
               <span className="text-muted-foreground">
                 {formatNumber(e.row.pieces)} pcs
-                {e.row.order_item_id && lineNo.get(e.row.order_item_id) ? ` · line #${lineNo.get(e.row.order_item_id)}` : ""}
-                {e.row.from_company_id && companies[e.row.from_company_id] ? ` · from ${companies[e.row.from_company_id]}` : ""}
+                {e.row.order_item_id && lineNo.get(e.row.order_item_id)
+                  ? ` · line #${lineNo.get(e.row.order_item_id)}`
+                  : ""}
+                {e.row.from_company_id && companies[e.row.from_company_id]
+                  ? ` · from ${companies[e.row.from_company_id]}`
+                  : ""}
                 {e.row.to_company_id && companies[e.row.to_company_id] && e.row.to_company_id !== e.row.from_company_id
                   ? ` → ${companies[e.row.to_company_id]}`
                   : ""}

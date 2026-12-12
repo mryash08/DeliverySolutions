@@ -25,7 +25,10 @@ export const orderHeaderSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Use a valid date")
     .optional()
     .or(z.literal("").transform(() => undefined)),
-  requested_processing_type: z.enum(PROCESSING_TYPES).optional().or(z.literal("").transform(() => undefined)),
+  requested_processing_type: z
+    .enum(PROCESSING_TYPES)
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
   requested_colour: optionalText(120),
   notes: optionalText(2000),
 });

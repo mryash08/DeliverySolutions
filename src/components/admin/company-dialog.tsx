@@ -45,7 +45,12 @@ export function CompanyDialog({ company, trigger }: { company?: CompanyRow; trig
   const field = (key: string, label: string, props: React.ComponentProps<typeof Input> = {}) => (
     <div className="grid gap-1.5">
       <Label htmlFor={`c-${key}`}>{label}</Label>
-      <Input id={`c-${key}`} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} {...props} />
+      <Input
+        id={`c-${key}`}
+        value={form[key]}
+        onChange={(e) => setForm({ ...form, [key]: e.target.value })}
+        {...props}
+      />
     </div>
   );
   return (
@@ -59,8 +64,9 @@ export function CompanyDialog({ company, trigger }: { company?: CompanyRow; trig
         <div className="grid max-h-[60vh] gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
           <div className="sm:col-span-2">{field("name", "Company name *", { maxLength: 200 })}</div>
           <div className="grid gap-1.5">
-            <Label>Type *</Label>
+            <Label htmlFor="company-di-type">Type *</Label>
             <select
+              id="company-di-type"
               className="h-9 rounded-md border border-input bg-white px-2 text-sm disabled:opacity-60"
               value={form.company_type}
               disabled={Boolean(company)}
@@ -75,8 +81,9 @@ export function CompanyDialog({ company, trigger }: { company?: CompanyRow; trig
           </div>
           {!company && (
             <div className="grid gap-1.5">
-              <Label>Status</Label>
+              <Label htmlFor="company-di-status">Status</Label>
               <select
+                id="company-di-status"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={form.status}
                 onChange={(e) => setForm({ ...form, status: e.target.value })}
@@ -95,8 +102,14 @@ export function CompanyDialog({ company, trigger }: { company?: CompanyRow; trig
           {field("state", "State")}
           {field("pincode", "PIN code", { maxLength: 12 })}
           <div className="grid gap-1.5 sm:col-span-2">
-            <Label>Internal notes</Label>
-            <Textarea value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} rows={2} maxLength={1000} />
+            <Label htmlFor="company-di-internal-notes">Internal notes</Label>
+            <Textarea
+              id="company-di-internal-notes"
+              value={form.notes}
+              onChange={(e) => setForm({ ...form, notes: e.target.value })}
+              rows={2}
+              maxLength={1000}
+            />
           </div>
         </div>
         <DialogFooter>
@@ -105,7 +118,9 @@ export function CompanyDialog({ company, trigger }: { company?: CompanyRow; trig
           </Button>
           <Button
             disabled={pending || form.name.trim().length < 2}
-            onClick={() => run(() => upsertCompanyAction({ ...form, id: company?.id }), { onSuccess: () => setOpen(false) })}
+            onClick={() =>
+              run(() => upsertCompanyAction({ ...form, id: company?.id }), { onSuccess: () => setOpen(false) })
+            }
           >
             {pending && <Loader2 className="animate-spin" />} Save
           </Button>

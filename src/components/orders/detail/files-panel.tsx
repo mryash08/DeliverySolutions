@@ -41,8 +41,9 @@ export function FilesPanel({
         <div className="grid gap-3 rounded-md border bg-muted/20 p-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5">
-              <Label>File type</Label>
+              <Label htmlFor="files-pane-file-type">File type</Label>
               <select
+                id="files-pane-file-type"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AttachmentCategory)}
@@ -66,7 +67,12 @@ export function FilesPanel({
           </div>
           {role === "WINDOW_MAKER" && (
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="size-4 accent-primary" checked={share} onChange={(e) => setShare(e.target.checked)} />
+              <input
+                type="checkbox"
+                className="size-4 accent-primary"
+                checked={share}
+                onChange={(e) => setShare(e.target.checked)}
+              />
               Share with allocated suppliers
             </label>
           )}

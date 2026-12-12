@@ -43,7 +43,14 @@ import { AttachmentList, type AttachmentItem } from "./attachment-list";
 
 export type EntrySection = { id: string; name: string; code: string | null; is_demo: boolean; sizeIds: string[] };
 export type EntrySize = { id: string; size_mm: number; label: string | null };
-export type EntryRow = { key: string; sectionId: string; sizeId: string; lengthFeet: string; pieces: string; remarks: string };
+export type EntryRow = {
+  key: string;
+  sectionId: string;
+  sizeId: string;
+  lengthFeet: string;
+  pieces: string;
+  remarks: string;
+};
 export type EntryHeader = {
   colour_party_company_id: string;
   customer_name: string;
@@ -71,7 +78,15 @@ const AUTOSAVE_MS = 2500;
 let rowCounter = 0;
 function newRow(partial: Partial<EntryRow> = {}): EntryRow {
   rowCounter += 1;
-  return { key: `r${Date.now()}-${rowCounter}`, sectionId: "", sizeId: "", lengthFeet: "", pieces: "", remarks: "", ...partial };
+  return {
+    key: `r${Date.now()}-${rowCounter}`,
+    sectionId: "",
+    sizeId: "",
+    lengthFeet: "",
+    pieces: "",
+    remarks: "",
+    ...partial,
+  };
 }
 const isBlank = (r: EntryRow) => !r.sectionId && !r.sizeId && !r.lengthFeet && !r.pieces;
 
@@ -392,7 +407,7 @@ export function OrderEntryForm({
               <select
                 id="colour-party"
                 className={cn(
-                  "h-9 rounded-md border border-input bg-white px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40",
+                  "h-9 w-full min-w-0 rounded-md border border-input bg-white px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40",
                   showErrors && !header.colour_party_company_id && "border-destructive",
                 )}
                 value={header.colour_party_company_id}
@@ -414,7 +429,7 @@ export function OrderEntryForm({
               <Label htmlFor="processing-type">Processing required</Label>
               <select
                 id="processing-type"
-                className="h-9 rounded-md border border-input bg-white px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40"
+                className="h-9 w-full min-w-0 rounded-md border border-input bg-white px-2.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/40"
                 value={header.requested_processing_type}
                 onChange={(e) => setHeader({ ...header, requested_processing_type: e.target.value })}
               >
@@ -426,9 +441,21 @@ export function OrderEntryForm({
                 ))}
               </select>
             </div>
-            <Field label="Colour / shade" value={header.requested_colour} onChange={(v) => setHeader({ ...header, requested_colour: v })} />
-            <Field label="Customer / site" value={header.customer_name} onChange={(v) => setHeader({ ...header, customer_name: v })} />
-            <Field label="Reference / bill no." value={header.reference} onChange={(v) => setHeader({ ...header, reference: v })} />
+            <Field
+              label="Colour / shade"
+              value={header.requested_colour}
+              onChange={(v) => setHeader({ ...header, requested_colour: v })}
+            />
+            <Field
+              label="Customer / site"
+              value={header.customer_name}
+              onChange={(v) => setHeader({ ...header, customer_name: v })}
+            />
+            <Field
+              label="Reference / bill no."
+              value={header.reference}
+              onChange={(v) => setHeader({ ...header, reference: v })}
+            />
             <Field
               label="Required by"
               type="date"
@@ -513,8 +540,11 @@ export function OrderEntryForm({
                       />
                     </div>
                     <div>
-                      <Label className="mb-1 text-xs text-muted-foreground md:hidden">Size (mm)</Label>
+                      <Label htmlFor={`size-mm-${row.key}`} className="mb-1 text-xs text-muted-foreground md:hidden">
+                        Size (mm)
+                      </Label>
                       <select
+                        id={`size-mm-${row.key}`}
                         data-entry-row={index}
                         data-entry-col={1}
                         aria-label={`Line ${index + 1} size`}
@@ -532,8 +562,11 @@ export function OrderEntryForm({
                       </select>
                     </div>
                     <div>
-                      <Label className="mb-1 text-xs text-muted-foreground md:hidden">Length (ft)</Label>
+                      <Label htmlFor={`length-ft-${row.key}`} className="mb-1 text-xs text-muted-foreground md:hidden">
+                        Length (ft)
+                      </Label>
                       <Input
+                        id={`length-ft-${row.key}`}
                         data-entry-row={index}
                         data-entry-col={2}
                         aria-label={`Line ${index + 1} length in feet`}
@@ -545,8 +578,11 @@ export function OrderEntryForm({
                       />
                     </div>
                     <div>
-                      <Label className="mb-1 text-xs text-muted-foreground md:hidden">Pieces (Nug)</Label>
+                      <Label htmlFor={`pieces-nug-${row.key}`} className="mb-1 text-xs text-muted-foreground md:hidden">
+                        Pieces (Nug)
+                      </Label>
                       <Input
+                        id={`pieces-nug-${row.key}`}
                         data-entry-row={index}
                         data-entry-col={3}
                         aria-label={`Line ${index + 1} pieces`}
@@ -608,8 +644,8 @@ export function OrderEntryForm({
             </div>
             {incompleteRows.length > 0 && (
               <p className="mt-2 flex items-center gap-1.5 text-xs text-amber-700">
-                <AlertTriangle className="size-3.5" /> {incompleteRows.length} incomplete line(s) are not saved until item,
-                size, length and pieces are filled.
+                <AlertTriangle className="size-3.5" /> {incompleteRows.length} incomplete line(s) are not saved until
+                item, size, length and pieces are filled.
               </p>
             )}
           </CardContent>
@@ -619,7 +655,9 @@ export function OrderEntryForm({
           <CardHeader>
             <div>
               <CardTitle>Handwritten bill &amp; documents</CardTitle>
-              <CardDescription>Optional. Upload a photo or PDF of the handwritten bill alongside the digital lines.</CardDescription>
+              <CardDescription>
+                Optional. Upload a photo or PDF of the handwritten bill alongside the digital lines.
+              </CardDescription>
             </div>
           </CardHeader>
           <CardContent className="grid gap-3">
@@ -728,7 +766,8 @@ export function OrderEntryForm({
         open={pasteOpen}
         onOpenChange={setPasteOpen}
         onInsert={(text) => {
-          const n = insertParsed(text, rows.length);
+          const firstBlank = rows.findIndex(isBlank);
+          const n = insertParsed(text, firstBlank === -1 ? rows.length : firstBlank);
           if (n) setPasteOpen(false);
         }}
         preview={(text) => parsePastedRows(text, sections, sizes)}
@@ -884,9 +923,7 @@ function PasteDialog({
             </table>
           </div>
         )}
-        {columns > 0 && columns < 4 && (
-          <p className="text-xs text-amber-700">Expected 4 columns, found {columns}.</p>
-        )}
+        {columns > 0 && columns < 4 && <p className="text-xs text-amber-700">Expected 4 columns, found {columns}.</p>}
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancel

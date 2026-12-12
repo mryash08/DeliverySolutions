@@ -55,8 +55,8 @@ export function SignupForm() {
           <CheckCircle2 className="size-10 text-success" />
           <div className="text-lg font-semibold">Check your e-mail</div>
           <p className="text-sm text-muted-foreground">
-            Confirm your e-mail address using the link we sent. After confirmation, the platform administrator will review
-            and approve your company.
+            Confirm your e-mail address using the link we sent. After confirmation, the platform administrator will
+            review and approve your company.
           </p>
           <Button asChild variant="outline">
             <Link href="/login">Back to sign in</Link>

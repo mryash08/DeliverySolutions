@@ -38,7 +38,10 @@ export async function setCompanyStatusAction(input: unknown) {
     });
     if (error) return fromDb(error);
     revalidateApp();
-    return ok(null, `Company ${v.status === "ACTIVE" ? "activated" : v.status === "SUSPENDED" ? "suspended" : "set to pending"}.`);
+    return ok(
+      null,
+      `Company ${v.status === "ACTIVE" ? "activated" : v.status === "SUSPENDED" ? "suspended" : "set to pending"}.`,
+    );
   });
 }
 
@@ -65,7 +68,12 @@ export async function upsertCompanyAction(input: unknown) {
       void _status;
       const { error } = await supabase.from("companies").update(rest).eq("id", id);
       if (error) return fromDb(error);
-      await supabase.rpc("admin_log", { p_action: "COMPANY_UPDATED", p_entity_type: "company", p_entity_id: id, p_details: {} });
+      await supabase.rpc("admin_log", {
+        p_action: "COMPANY_UPDATED",
+        p_entity_type: "company",
+        p_entity_id: id,
+        p_details: {},
+      });
       revalidateApp();
       return ok({ id }, "Company saved.");
     }
@@ -101,7 +109,11 @@ export async function createUserAction(input: unknown) {
       user_metadata: { full_name: v.fullName, phone: v.phone },
     });
     if (error || !data.user) {
-      return fail(error?.code === "email_exists" ? "A user with this e-mail already exists." : error?.message ?? "Could not create the user.");
+      return fail(
+        error?.code === "email_exists"
+          ? "A user with this e-mail already exists."
+          : (error?.message ?? "Could not create the user."),
+      );
     }
     const userId = data.user.id;
 
@@ -115,7 +127,10 @@ export async function createUserAction(input: unknown) {
       if (memberError) return fromDb(memberError);
     }
     if (v.isSuperAdmin) {
-      const { error: flagError } = await supabase.rpc("admin_set_user_flags", { p_user_id: userId, p_is_super_admin: true });
+      const { error: flagError } = await supabase.rpc("admin_set_user_flags", {
+        p_user_id: userId,
+        p_is_super_admin: true,
+      });
       if (flagError) return fromDb(flagError);
     }
     await supabase.rpc("admin_log", {
@@ -207,7 +222,10 @@ export async function setMappingAction(input: unknown) {
     if (denied) return denied;
     const { error } = await supabase
       .from("section_size_mapping")
-      .upsert({ section_id: v.sectionId, size_id: v.sizeId, is_active: v.enabled }, { onConflict: "section_id,size_id" });
+      .upsert(
+        { section_id: v.sectionId, size_id: v.sizeId, is_active: v.enabled },
+        { onConflict: "section_id,size_id" },
+      );
     if (error) return fromDb(error);
     revalidateApp();
     return ok(null);

@@ -14,7 +14,17 @@ const col = (header: string, key: string, numeric = false): ReportColumn => ({ h
 
 /** Order numbers and parties for a set of order ids (RLS applies). */
 async function orderInfo(ids: string[]) {
-  if (!ids.length) return new Map<string, { order_number: string; window_maker_name: string | null; colour_party_name: string | null; status: string; required_by_date: string | null }>();
+  if (!ids.length)
+    return new Map<
+      string,
+      {
+        order_number: string;
+        window_maker_name: string | null;
+        colour_party_name: string | null;
+        status: string;
+        required_by_date: string | null;
+      }
+    >();
   const supabase = await createClient();
   const { data } = await supabase
     .from("order_overview")
@@ -81,7 +91,9 @@ export const REPORTS: ReportDef[] = [
     async load() {
       const supabase = await createClient();
       const { data } = await supabase.from("order_item_progress").select("*").gt("received_pieces", 0).limit(10000);
-      const lines = (data ?? []).filter((l) => (l.received_pieces ?? 0) - (l.completed_pieces ?? 0) - (l.rejected_pieces ?? 0) > 0);
+      const lines = (data ?? []).filter(
+        (l) => (l.received_pieces ?? 0) - (l.completed_pieces ?? 0) - (l.rejected_pieces ?? 0) > 0,
+      );
       const info = await orderInfo([...new Set(lines.map((l) => l.order_id))]);
       const rows = lines
         .filter((l) => info.has(l.order_id) && !["CANCELLED"].includes(info.get(l.order_id)!.status))
@@ -127,7 +139,12 @@ export const REPORTS: ReportDef[] = [
     description: "Open orders past their required-by date.",
     async load() {
       const supabase = await createClient();
-      const { data } = await supabase.from("order_overview").select("*").eq("is_delayed", true).order("required_by_date").limit(5000);
+      const { data } = await supabase
+        .from("order_overview")
+        .select("*")
+        .eq("is_delayed", true)
+        .order("required_by_date")
+        .limit(5000);
       const today = Date.now();
       const rows = (data ?? []).map((o) => ({
         order: o.order_number,
@@ -135,7 +152,9 @@ export const REPORTS: ReportDef[] = [
         colour_party: o.colour_party_name,
         status: ORDER_STATUS[o.status].label,
         required_by: o.required_by_date ? formatDate(o.required_by_date) : "",
-        days_late: o.required_by_date ? Math.max(0, Math.floor((today - new Date(o.required_by_date).getTime()) / 86400000)) : "",
+        days_late: o.required_by_date
+          ? Math.max(0, Math.floor((today - new Date(o.required_by_date).getTime()) / 86400000))
+          : "",
         pieces: o.effective_pieces ?? 0,
         delivered: o.delivered_pieces ?? 0,
       }));
@@ -208,7 +227,11 @@ export const REPORTS: ReportDef[] = [
       const info = await orderInfo([...new Set((data ?? []).map((l) => l.order_id))]);
       const rows = (data ?? [])
         .filter((l) => info.has(l.order_id) && info.get(l.order_id)!.status !== "DRAFT")
-        .sort((a, b) => (info.get(a.order_id)!.order_number + a.line_no).localeCompare(info.get(b.order_id)!.order_number + b.line_no))
+        .sort((a, b) =>
+          (info.get(a.order_id)!.order_number + a.line_no).localeCompare(
+            info.get(b.order_id)!.order_number + b.line_no,
+          ),
+        )
         .map((l) => {
           const o = info.get(l.order_id)!;
           const picked = l.picked_pieces ?? 0;

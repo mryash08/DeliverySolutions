@@ -2,8 +2,7 @@ import type { PostgrestError } from "@supabase/supabase-js";
 import type { ZodError } from "zod";
 
 export type ActionResult<T = undefined> =
-  | { ok: true; data: T; message?: string }
-  | { ok: false; error: string; fieldErrors?: Record<string, string[]> };
+  { ok: true; data: T; message?: string } | { ok: false; error: string; fieldErrors?: Record<string, string[]> };
 
 export function ok<T>(data: T, message?: string): ActionResult<T> {
   return { ok: true, data, message };

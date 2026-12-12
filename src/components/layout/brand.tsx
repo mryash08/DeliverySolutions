@@ -7,7 +7,9 @@ export function Brand({ dark = false }: { dark?: boolean }) {
         <Layers className="size-4" />
       </div>
       <div className="leading-tight">
-        <div className={dark ? "text-sm font-semibold text-foreground" : "text-sm font-semibold text-white"}>AluTrack</div>
+        <div className={dark ? "text-sm font-semibold text-foreground" : "text-sm font-semibold text-white"}>
+          AluTrack
+        </div>
         <div className={dark ? "text-[11px] text-muted-foreground" : "text-[11px] text-sidebar-muted"}>
           Order &amp; Processing
         </div>

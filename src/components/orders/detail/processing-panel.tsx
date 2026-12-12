@@ -146,21 +146,23 @@ export function ProcessingPanel({
                   </td>
                   <td className="py-2 pr-2 text-right tabular-nums">{formatNumber(l.completed_pieces)}</td>
                   <td className="py-2 pr-2 text-right tabular-nums">
-                    <span className={l.rejected_pieces ? "font-medium text-destructive" : ""}>{formatNumber(l.rejected_pieces)}</span>
+                    <span className={l.rejected_pieces ? "font-medium text-destructive" : ""}>
+                      {formatNumber(l.rejected_pieces)}
+                    </span>
                   </td>
                   <td className="py-2 pr-2 text-right tabular-nums">{formatNumber(l.ready_pieces)}</td>
                   <td className="py-2 pr-2 text-right tabular-nums">{formatNumber(l.delivered_pieces)}</td>
                   <td className="py-2 pr-2">
                     <ProcessingStatusBadge status={l.status} />
                   </td>
-                  <td className="py-2 text-right">
-                    {canWork && l.rejected_pieces > 0 && <ReworkDialog line={l} />}
-                  </td>
+                  <td className="py-2 text-right">{canWork && l.rejected_pieces > 0 && <ReworkDialog line={l} />}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {!lines.length && <p className="py-4 text-sm text-muted-foreground">Processing starts after the order is submitted.</p>}
+          {!lines.length && (
+            <p className="py-4 text-sm text-muted-foreground">Processing starts after the order is submitted.</p>
+          )}
         </div>
       </CardContent>
     </Card>
@@ -194,8 +196,9 @@ function InfoDialog({ orderId, mode, initial }: { orderId: string; mode: "start"
           </DialogHeader>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Processing type *</Label>
+              <Label htmlFor="processing-processing-type">Processing type *</Label>
               <select
+                id="processing-processing-type"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={info.type}
                 onChange={(e) => setInfo({ ...info, type: e.target.value })}
@@ -209,21 +212,42 @@ function InfoDialog({ orderId, mode, initial }: { orderId: string; mode: "start"
               </select>
             </div>
             <div className="grid gap-1.5">
-              <Label>Colour / shade</Label>
-              <Input value={info.colourName} onChange={(e) => setInfo({ ...info, colourName: e.target.value })} maxLength={120} />
+              <Label htmlFor="processing-colour-shade">Colour / shade</Label>
+              <Input
+                id="processing-colour-shade"
+                value={info.colourName}
+                onChange={(e) => setInfo({ ...info, colourName: e.target.value })}
+                maxLength={120}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Colour code</Label>
-              <Input value={info.colourCode} onChange={(e) => setInfo({ ...info, colourCode: e.target.value })} maxLength={60} />
+              <Label htmlFor="processing-colour-code">Colour code</Label>
+              <Input
+                id="processing-colour-code"
+                value={info.colourCode}
+                onChange={(e) => setInfo({ ...info, colourCode: e.target.value })}
+                maxLength={60}
+              />
             </div>
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Details</Label>
-              <Textarea value={info.details} onChange={(e) => setInfo({ ...info, details: e.target.value })} rows={2} maxLength={1000} />
+              <Label htmlFor="processing-details">Details</Label>
+              <Textarea
+                id="processing-details"
+                value={info.details}
+                onChange={(e) => setInfo({ ...info, details: e.target.value })}
+                rows={2}
+                maxLength={1000}
+              />
             </div>
             {mode === "start" && (
               <div className="grid gap-1.5 sm:col-span-2">
-                <Label>Remarks</Label>
-                <Input value={remarks} onChange={(e) => setRemarks(e.target.value)} maxLength={500} />
+                <Label htmlFor="processing-remarks">Remarks</Label>
+                <Input
+                  id="processing-remarks"
+                  value={remarks}
+                  onChange={(e) => setRemarks(e.target.value)}
+                  maxLength={500}
+                />
               </div>
             )}
           </div>
@@ -275,7 +299,10 @@ function OutputDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
     const waiting = l.received_pieces - l.completed_pieces - l.rejected_pieces;
     return toInt(v.completed) + toInt(v.rejected) > waiting || (toInt(v.rejected) > 0 && !v.remarks.trim());
   });
-  const total = open_lines.reduce((s, l) => s + toInt(get(l.order_item_id).completed) + toInt(get(l.order_item_id).rejected), 0);
+  const total = open_lines.reduce(
+    (s, l) => s + toInt(get(l.order_item_id).completed) + toInt(get(l.order_item_id).rejected),
+    0,
+  );
 
   return (
     <>
@@ -304,7 +331,10 @@ function OutputDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
               const v = get(l.order_item_id);
               const waiting = l.received_pieces - l.completed_pieces - l.rejected_pieces;
               return (
-                <div key={l.id} className="grid gap-2 rounded-md border p-2 sm:grid-cols-[1fr_96px_96px_1fr] sm:items-center">
+                <div
+                  key={l.id}
+                  className="grid gap-2 rounded-md border p-2 sm:grid-cols-[1fr_96px_96px_1fr] sm:items-center"
+                >
                   <div className="text-sm">
                     <div className="font-medium">
                       #{l.item?.line_no} {l.item?.section_name}
@@ -314,16 +344,35 @@ function OutputDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
                     </div>
                   </div>
                   <div>
-                    <Label className="mb-1 text-xs text-muted-foreground">Completed</Label>
-                    <QtyInput value={v.completed} max={waiting} className="w-full" onChange={(x) => set(l.order_item_id, { completed: x })} />
+                    <Label htmlFor={`processing-completed-${l.id}`} className="mb-1 text-xs text-muted-foreground">
+                      Completed
+                    </Label>
+                    <QtyInput
+                      id={`processing-completed-${l.id}`}
+                      value={v.completed}
+                      max={waiting}
+                      className="w-full"
+                      onChange={(x) => set(l.order_item_id, { completed: x })}
+                    />
                   </div>
                   <div>
-                    <Label className="mb-1 text-xs text-muted-foreground">Damaged</Label>
-                    <QtyInput value={v.rejected} max={waiting} className="w-full" onChange={(x) => set(l.order_item_id, { rejected: x })} />
+                    <Label htmlFor={`processing-damaged-${l.id}`} className="mb-1 text-xs text-muted-foreground">
+                      Damaged
+                    </Label>
+                    <QtyInput
+                      id={`processing-damaged-${l.id}`}
+                      value={v.rejected}
+                      max={waiting}
+                      className="w-full"
+                      onChange={(x) => set(l.order_item_id, { rejected: x })}
+                    />
                   </div>
                   <div>
-                    <Label className="mb-1 text-xs text-muted-foreground">Remarks{toInt(v.rejected) > 0 && " *"}</Label>
+                    <Label htmlFor={`processing-remarks-2-${l.id}`} className="mb-1 text-xs text-muted-foreground">
+                      Remarks{toInt(v.rejected) > 0 && " *"}
+                    </Label>
                     <Input
+                      id={`processing-remarks-2-${l.id}`}
                       className="h-8"
                       value={v.remarks}
                       onChange={(e) => set(l.order_item_id, { remarks: e.target.value })}
@@ -336,8 +385,13 @@ function OutputDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
             })}
           </div>
           <div className="grid gap-1.5">
-            <Label>General remarks</Label>
-            <Input value={remarks} onChange={(e) => setRemarks(e.target.value)} maxLength={500} />
+            <Label htmlFor="processing-general-remarks">General remarks</Label>
+            <Input
+              id="processing-general-remarks"
+              value={remarks}
+              onChange={(e) => setRemarks(e.target.value)}
+              maxLength={500}
+            />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
@@ -390,18 +444,24 @@ function ReworkDialog({ line }: { line: Line }) {
           <DialogHeader>
             <DialogTitle>Send damaged pieces for rework</DialogTitle>
             <DialogDescription>
-              Line #{line.item?.line_no}: {line.rejected_pieces} damaged piece(s). Reworked pieces return to the processing
-              queue.
+              Line #{line.item?.line_no}: {line.rejected_pieces} damaged piece(s). Reworked pieces return to the
+              processing queue.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-3">
             <div className="grid gap-1.5">
-              <Label>Pieces</Label>
-              <QtyInput value={pieces} max={line.rejected_pieces} onChange={setPieces} />
+              <Label htmlFor="processing-pieces">Pieces</Label>
+              <QtyInput id="processing-pieces" value={pieces} max={line.rejected_pieces} onChange={setPieces} />
             </div>
             <div className="grid gap-1.5">
-              <Label>Remarks *</Label>
-              <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={2} maxLength={500} />
+              <Label htmlFor="processing-remarks-3">Remarks *</Label>
+              <Textarea
+                id="processing-remarks-3"
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+                rows={2}
+                maxLength={500}
+              />
             </div>
           </div>
           <DialogFooter>
@@ -441,7 +501,9 @@ function ReadyDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
         variant="success"
         onClick={() => {
           idem.current = newIdempotencyKey();
-          setQty(Object.fromEntries(candidates.map((l) => [l.order_item_id, String(l.completed_pieces - l.ready_pieces)])));
+          setQty(
+            Object.fromEntries(candidates.map((l) => [l.order_item_id, String(l.completed_pieces - l.ready_pieces)])),
+          );
           setOpen(true);
         }}
       >
@@ -468,8 +530,13 @@ function ReadyDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
             ))}
           </div>
           <div className="grid gap-1.5">
-            <Label>Remarks</Label>
-            <Input value={remarks} onChange={(e) => setRemarks(e.target.value)} maxLength={500} />
+            <Label htmlFor="processing-remarks-4">Remarks</Label>
+            <Input
+              id="processing-remarks-4"
+              value={remarks}
+              onChange={(e) => setRemarks(e.target.value)}
+              maxLength={500}
+            />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
@@ -484,7 +551,10 @@ function ReadyDialog({ orderId, lines }: { orderId: string; lines: Line[] }) {
                       orderId,
                       remarks: remarks || undefined,
                       idempotencyKey: idem.current,
-                      items: candidates.map((l) => ({ order_item_id: l.order_item_id, pieces: toInt(qty[l.order_item_id] ?? "") })),
+                      items: candidates.map((l) => ({
+                        order_item_id: l.order_item_id,
+                        pieces: toInt(qty[l.order_item_id] ?? ""),
+                      })),
                     }),
                   { onSuccess: () => setOpen(false) },
                 )

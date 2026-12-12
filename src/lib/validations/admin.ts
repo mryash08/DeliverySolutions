@@ -9,7 +9,10 @@ export const companyProfileSchema = z.object({
   name: z.string().trim().min(2, "Enter the company name").max(200),
   contact_person: optionalText(120),
   phone: optionalText(20),
-  email: z.email("Enter a valid e-mail").optional().or(z.literal("").transform(() => undefined)),
+  email: z
+    .email("Enter a valid e-mail")
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
   address_line: optionalText(300),
   city: optionalText(100),
   state: optionalText(100),
@@ -80,5 +83,8 @@ export const broadcastSchema = z.object({
   title: z.string().trim().min(1, "Enter a title").max(200),
   body: optionalText(2000),
   companyId: uuid.optional().or(z.literal("").transform(() => undefined)),
-  companyType: z.enum(COMPANY_TYPES).optional().or(z.literal("").transform(() => undefined)),
+  companyType: z
+    .enum(COMPANY_TYPES)
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
 });

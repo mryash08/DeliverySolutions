@@ -18,13 +18,16 @@ export function BroadcastForm({ companies }: { companies: { id: string; name: st
       className="grid gap-3"
       onSubmit={(e) => {
         e.preventDefault();
-        void run(() => broadcastAction(f), { onSuccess: () => setF({ title: "", body: "", companyType: "", companyId: "" }) });
+        void run(() => broadcastAction(f), {
+          onSuccess: () => setF({ title: "", body: "", companyType: "", companyId: "" }),
+        });
       }}
     >
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="grid gap-1.5">
-          <Label>Send to company type</Label>
+          <Label htmlFor="broadcast--send-to-company-type">Send to company type</Label>
           <select
+            id="broadcast--send-to-company-type"
             className="h-9 rounded-md border border-input bg-white px-2 text-sm"
             value={f.companyType}
             onChange={(e) => setF({ ...f, companyType: e.target.value, companyId: "" })}
@@ -38,8 +41,9 @@ export function BroadcastForm({ companies }: { companies: { id: string; name: st
           </select>
         </div>
         <div className="grid gap-1.5">
-          <Label>Or a single company</Label>
+          <Label htmlFor="broadcast--or-a-single-company">Or a single company</Label>
           <select
+            id="broadcast--or-a-single-company"
             className="h-9 rounded-md border border-input bg-white px-2 text-sm"
             value={f.companyId}
             onChange={(e) => setF({ ...f, companyId: e.target.value, companyType: "" })}
@@ -54,12 +58,23 @@ export function BroadcastForm({ companies }: { companies: { id: string; name: st
         </div>
       </div>
       <div className="grid gap-1.5">
-        <Label>Title *</Label>
-        <Input value={f.title} onChange={(e) => setF({ ...f, title: e.target.value })} maxLength={200} />
+        <Label htmlFor="broadcast--title">Title *</Label>
+        <Input
+          id="broadcast--title"
+          value={f.title}
+          onChange={(e) => setF({ ...f, title: e.target.value })}
+          maxLength={200}
+        />
       </div>
       <div className="grid gap-1.5">
-        <Label>Message</Label>
-        <Textarea value={f.body} onChange={(e) => setF({ ...f, body: e.target.value })} rows={3} maxLength={2000} />
+        <Label htmlFor="broadcast--message">Message</Label>
+        <Textarea
+          id="broadcast--message"
+          value={f.body}
+          onChange={(e) => setF({ ...f, body: e.target.value })}
+          rows={3}
+          maxLength={2000}
+        />
       </div>
       <div>
         <Button type="submit" disabled={pending || !f.title.trim()}>

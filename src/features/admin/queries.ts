@@ -9,7 +9,9 @@ export type AdminUserRow = Tables["user_profiles"]["Row"] & {
   company_name: string | null;
 };
 
-export async function listCompanies(filters: { type?: string; status?: string; q?: string } = {}): Promise<CompanyRow[]> {
+export async function listCompanies(
+  filters: { type?: string; status?: string; q?: string } = {},
+): Promise<CompanyRow[]> {
   const supabase = await createClient();
   let query = supabase.from("companies").select("*").order("created_at", { ascending: false });
   if (filters.type) query = query.eq("company_type", filters.type as CompanyRow["company_type"]);

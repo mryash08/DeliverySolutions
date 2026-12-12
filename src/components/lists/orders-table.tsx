@@ -117,10 +117,6 @@ export function OrdersTable({
     },
   ];
   return (
-    <DataTable
-      columns={columns}
-      data={rows}
-      empty={<EmptyState title={emptyTitle} description={emptyDescription} />}
-    />
+    <DataTable columns={columns} data={rows} empty={<EmptyState title={emptyTitle} description={emptyDescription} />} />
   );
 }

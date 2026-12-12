@@ -33,7 +33,10 @@ export function OrderTimeline({ status, history }: { status: OrderStatus; histor
             <li key={s} className="relative flex flex-1 flex-col items-center text-center">
               {i > 0 && (
                 <span
-                  className={cn("absolute top-3 right-1/2 h-0.5 w-full -translate-y-1/2", i <= index ? "bg-primary" : "bg-border")}
+                  className={cn(
+                    "absolute top-3 right-1/2 h-0.5 w-full -translate-y-1/2",
+                    i <= index ? "bg-primary" : "bg-border",
+                  )}
                   aria-hidden
                 />
               )}
@@ -48,7 +51,12 @@ export function OrderTimeline({ status, history }: { status: OrderStatus; histor
               >
                 {done ? <Check className="size-3.5" /> : i + 1}
               </span>
-              <span className={cn("mt-1.5 px-1 text-[11px] leading-tight", current ? "font-semibold" : "text-muted-foreground")}>
+              <span
+                className={cn(
+                  "mt-1.5 px-1 text-[11px] leading-tight",
+                  current ? "font-semibold" : "text-muted-foreground",
+                )}
+              >
                 {ORDER_STATUS[s].label}
               </span>
               {reachedAt.get(s) && (done || current) && (

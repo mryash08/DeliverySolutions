@@ -15,7 +15,9 @@ import { Input } from "@/components/ui/input";
 
 export function LoginForm({ next, initialError }: { next?: string; initialError?: string }) {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(initialError ? "The sign-in link is invalid or has expired." : null);
+  const [error, setError] = useState<string | null>(
+    initialError ? "The sign-in link is invalid or has expired." : null,
+  );
   const form = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "" } });
 
   async function onSubmit(values: LoginInput) {

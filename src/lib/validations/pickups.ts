@@ -10,7 +10,10 @@ export const createPickupSchema = z
     assigned_person_name: optionalText(120),
     assigned_person_phone: optionalText(20),
     vehicle_number: optionalText(30),
-    scheduled_at: z.string().optional().transform((v) => (v ? new Date(v).toISOString() : undefined)),
+    scheduled_at: z
+      .string()
+      .optional()
+      .transform((v) => (v ? new Date(v).toISOString() : undefined)),
     otp_required: z.boolean().default(true),
     remarks: optionalText(500),
     items: z
@@ -34,7 +37,10 @@ export const assignPickupSchema = z.object({
   personName: z.string().trim().min(1, "Enter the driver / person name").max(120),
   personPhone: optionalText(20),
   vehicleNumber: optionalText(30),
-  scheduledAt: z.string().optional().transform((v) => (v ? new Date(v).toISOString() : undefined)),
+  scheduledAt: z
+    .string()
+    .optional()
+    .transform((v) => (v ? new Date(v).toISOString() : undefined)),
 });
 
 export const confirmPickupSchema = z.object({

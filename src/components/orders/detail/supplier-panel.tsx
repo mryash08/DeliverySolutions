@@ -124,7 +124,9 @@ export function SupplierPanel({
                 )}
               </div>
               {a.remarks && <p className="mt-1 text-xs text-muted-foreground">Window maker: {a.remarks}</p>}
-              {a.supplier_remarks && <p className="mt-1 text-xs text-muted-foreground">Your remarks: {a.supplier_remarks}</p>}
+              {a.supplier_remarks && (
+                <p className="mt-1 text-xs text-muted-foreground">Your remarks: {a.supplier_remarks}</p>
+              )}
             </div>
             {workable && (
               <div className="flex flex-wrap gap-2 md:justify-end">
@@ -138,7 +140,9 @@ export function SupplierPanel({
             )}
           </div>
         ))}
-        {!allocations.length && <p className="text-sm text-muted-foreground">No lines are allocated to you on this order.</p>}
+        {!allocations.length && (
+          <p className="text-sm text-muted-foreground">No lines are allocated to you on this order.</p>
+        )}
       </CardContent>
     </Card>
   );
@@ -197,19 +201,32 @@ function RespondDialog({ allocation: a }: { allocation: AllocationOverview }) {
             </div>
             {decision === "PARTIAL" && (
               <div className="grid gap-1.5">
-                <Label>Pieces you can supply (1–{a.allocated_pieces - 1})</Label>
-                <Input inputMode="numeric" value={confirmed} onChange={(e) => setConfirmed(e.target.value.replace(/\D/g, ""))} />
+                <Label htmlFor="supplier-p-pieces-you-can-supply-1">
+                  Pieces you can supply (1–{a.allocated_pieces - 1})
+                </Label>
+                <Input
+                  id="supplier-p-pieces-you-can-supply-1"
+                  inputMode="numeric"
+                  value={confirmed}
+                  onChange={(e) => setConfirmed(e.target.value.replace(/\D/g, ""))}
+                />
               </div>
             )}
             {decision !== "REJECT" && (
               <div className="grid grid-cols-[1fr_140px] gap-2">
                 <div className="grid gap-1.5">
-                  <Label>Rate (optional, ₹)</Label>
-                  <Input inputMode="decimal" value={rate} onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ""))} />
+                  <Label htmlFor="supplier-p-rate-optional">Rate (optional, ₹)</Label>
+                  <Input
+                    id="supplier-p-rate-optional"
+                    inputMode="decimal"
+                    value={rate}
+                    onChange={(e) => setRate(e.target.value.replace(/[^0-9.]/g, ""))}
+                  />
                 </div>
                 <div className="grid gap-1.5">
-                  <Label>Unit</Label>
+                  <Label htmlFor="supplier-p-unit">Unit</Label>
                   <select
+                    id="supplier-p-unit"
                     className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                     value={rateUnit}
                     onChange={(e) => setRateUnit(e.target.value)}
@@ -283,12 +300,23 @@ function ReadyDialog({ allocation: a }: { allocation: AllocationOverview }) {
           </DialogHeader>
           <div className="grid gap-3">
             <div className="grid gap-1.5">
-              <Label>Total ready pieces</Label>
-              <Input inputMode="numeric" value={ready} onChange={(e) => setReady(e.target.value.replace(/\D/g, ""))} />
+              <Label htmlFor="supplier-p-total-ready-pieces">Total ready pieces</Label>
+              <Input
+                id="supplier-p-total-ready-pieces"
+                inputMode="numeric"
+                value={ready}
+                onChange={(e) => setReady(e.target.value.replace(/\D/g, ""))}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Remarks</Label>
-              <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={2} maxLength={300} />
+              <Label htmlFor="supplier-p-remarks">Remarks</Label>
+              <Textarea
+                id="supplier-p-remarks"
+                value={remarks}
+                onChange={(e) => setRemarks(e.target.value)}
+                rows={2}
+                maxLength={300}
+              />
             </div>
           </div>
           <DialogFooter>
@@ -327,16 +355,24 @@ function RateDialog({ allocationId, rate }: { allocationId: string; rate?: Rate 
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Rate for this allocation</DialogTitle>
-            <DialogDescription>Visible only to you and the window maker. Used for billing in a later version.</DialogDescription>
+            <DialogDescription>
+              Visible only to you and the window maker. Used for billing in a later version.
+            </DialogDescription>
           </DialogHeader>
           <div className="grid grid-cols-[1fr_140px] gap-2">
             <div className="grid gap-1.5">
-              <Label>Rate (₹)</Label>
-              <Input inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value.replace(/[^0-9.]/g, ""))} />
+              <Label htmlFor="supplier-p-rate">Rate (₹)</Label>
+              <Input
+                id="supplier-p-rate"
+                inputMode="decimal"
+                value={value}
+                onChange={(e) => setValue(e.target.value.replace(/[^0-9.]/g, ""))}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Unit</Label>
+              <Label htmlFor="supplier-p-unit-2">Unit</Label>
               <select
+                id="supplier-p-unit-2"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={unit}
                 onChange={(e) => setUnit(e.target.value)}
@@ -350,8 +386,8 @@ function RateDialog({ allocationId, rate }: { allocationId: string; rate?: Rate 
             </div>
           </div>
           <div className="grid gap-1.5">
-            <Label>Notes</Label>
-            <Input value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={300} />
+            <Label htmlFor="supplier-p-notes">Notes</Label>
+            <Input id="supplier-p-notes" value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={300} />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
@@ -361,7 +397,8 @@ function RateDialog({ allocationId, rate }: { allocationId: string; rate?: Rate 
               disabled={pending || value === ""}
               onClick={() =>
                 run(
-                  () => updateRateAction({ allocationId, rate: Number(value), rateUnit: unit, notes: notes || undefined }),
+                  () =>
+                    updateRateAction({ allocationId, rate: Number(value), rateUnit: unit, notes: notes || undefined }),
                   { onSuccess: () => setOpen(false) },
                 )
               }

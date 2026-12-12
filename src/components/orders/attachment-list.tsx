@@ -41,7 +41,8 @@ export function AttachmentList({
     <ul className="divide-y rounded-md border bg-white">
       {files.map((f) => {
         const isImage = f.mime_type.startsWith("image/");
-        const canDelete = f.uploaded_by === currentUserId || (currentCompanyId && f.uploaded_by_company_id === currentCompanyId);
+        const canDelete =
+          f.uploaded_by === currentUserId || (currentCompanyId && f.uploaded_by_company_id === currentCompanyId);
         return (
           <li key={f.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
             <div className="rounded-md bg-muted p-2 text-muted-foreground">

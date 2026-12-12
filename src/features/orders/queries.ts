@@ -19,8 +19,18 @@ export type CompanyOption = { id: string; name: string; city: string | null; add
 export async function getCatalogue(): Promise<{ sections: CatalogueSection[]; sizes: CatalogueSize[] }> {
   const supabase = await createClient();
   const [sections, sizes, mapping] = await Promise.all([
-    supabase.from("section_master").select("id, name, code, is_demo").eq("is_active", true).order("sort_order").order("name"),
-    supabase.from("size_master").select("id, size_mm, label, is_demo").eq("is_active", true).order("sort_order").order("size_mm"),
+    supabase
+      .from("section_master")
+      .select("id, name, code, is_demo")
+      .eq("is_active", true)
+      .order("sort_order")
+      .order("name"),
+    supabase
+      .from("size_master")
+      .select("id, size_mm, label, is_demo")
+      .eq("is_active", true)
+      .order("sort_order")
+      .order("size_mm"),
     supabase.from("section_size_mapping").select("section_id, size_id").eq("is_active", true),
   ]);
   const activeSizes = new Set((sizes.data ?? []).map((z) => z.id));
@@ -95,7 +105,11 @@ export async function listOrders(filters: OrderFilters = {}): Promise<OrderOverv
     query = query.in("id", ids);
   }
   if (filters.sectionId) {
-    const { data } = await supabase.from("order_items").select("order_id").eq("section_id", filters.sectionId).limit(5000);
+    const { data } = await supabase
+      .from("order_items")
+      .select("order_id")
+      .eq("section_id", filters.sectionId)
+      .limit(5000);
     const ids = [...new Set((data ?? []).map((r) => r.order_id))];
     if (!ids.length) return [];
     query = query.in("id", ids);
@@ -158,30 +172,53 @@ export const getOrderDetail = cache(async (orderId: string): Promise<OrderDetail
   const { data: order } = await supabase.from("orders").select("*").eq("id", orderId).maybeSingle();
   if (!order) return null;
 
-  const [overview, items, allocations, events, pickups, processing, itemProcessing, deliveries, attachments, history, movements, codes] =
-    await Promise.all([
-      supabase.from("order_overview").select("*").eq("id", orderId).maybeSingle(),
-      supabase.from("order_item_progress").select("*").eq("order_id", orderId).order("line_no"),
-      supabase.from("allocation_overview").select("*").eq("order_id", orderId).order("line_no").order("created_at"),
-      supabase.from("allocation_events").select("*").eq("order_id", orderId).order("created_at"),
-      supabase
-        .from("pickup_batches")
-        .select("*, source:companies!pickup_batches_source_company_id_fkey(name), pickup_batch_items(*)")
-        .eq("order_id", orderId)
-        .order("created_at"),
-      supabase.from("processing_details").select("*").eq("order_id", orderId).maybeSingle(),
-      supabase.from("order_item_processing").select("*").eq("order_id", orderId),
-      supabase.from("deliveries").select("*, delivery_items(*)").eq("order_id", orderId).order("created_at"),
-      supabase.from("attachments").select("*").eq("order_id", orderId).is("deleted_at", null).order("created_at", { ascending: false }),
-      supabase.from("order_status_history").select("*").eq("order_id", orderId).order("created_at"),
-      supabase.from("material_movements").select("*").eq("order_id", orderId).order("created_at"),
-      supabase.from("verification_codes").select("purpose, entity_id, code, attempts, max_attempts, verified_at").eq("order_id", orderId),
-    ]);
+  const [
+    overview,
+    items,
+    allocations,
+    events,
+    pickups,
+    processing,
+    itemProcessing,
+    deliveries,
+    attachments,
+    history,
+    movements,
+    codes,
+  ] = await Promise.all([
+    supabase.from("order_overview").select("*").eq("id", orderId).maybeSingle(),
+    supabase.from("order_item_progress").select("*").eq("order_id", orderId).order("line_no"),
+    supabase.from("allocation_overview").select("*").eq("order_id", orderId).order("line_no").order("created_at"),
+    supabase.from("allocation_events").select("*").eq("order_id", orderId).order("created_at"),
+    supabase
+      .from("pickup_batches")
+      .select("*, source:companies!pickup_batches_source_company_id_fkey(name), pickup_batch_items(*)")
+      .eq("order_id", orderId)
+      .order("created_at"),
+    supabase.from("processing_details").select("*").eq("order_id", orderId).maybeSingle(),
+    supabase.from("order_item_processing").select("*").eq("order_id", orderId),
+    supabase.from("deliveries").select("*, delivery_items(*)").eq("order_id", orderId).order("created_at"),
+    supabase
+      .from("attachments")
+      .select("*")
+      .eq("order_id", orderId)
+      .is("deleted_at", null)
+      .order("created_at", { ascending: false }),
+    supabase.from("order_status_history").select("*").eq("order_id", orderId).order("created_at"),
+    supabase.from("material_movements").select("*").eq("order_id", orderId).order("created_at"),
+    supabase
+      .from("verification_codes")
+      .select("purpose, entity_id, code, attempts, max_attempts, verified_at")
+      .eq("order_id", orderId),
+  ]);
 
   const allocationRows = allocations.data ?? [];
   const allocationIds = allocationRows.map((a) => a.id).filter((id): id is string => Boolean(id));
   const { data: rateRows } = allocationIds.length
-    ? await supabase.from("supplier_allocation_rates").select("allocation_id, rate, rate_unit, notes").in("allocation_id", allocationIds)
+    ? await supabase
+        .from("supplier_allocation_rates")
+        .select("allocation_id, rate, rate_unit, notes")
+        .in("allocation_id", allocationIds)
     : { data: [] };
 
   const itemRows = items.data ?? [];
@@ -198,7 +235,10 @@ export const getOrderDetail = cache(async (orderId: string): Promise<OrderDetail
     p.pickup_batch_items.forEach((i) => companyIds.add(i.material_owner_company_id));
   });
   const { data: companyRows } = companyIds.size
-    ? await supabase.from("companies").select("id, name").in("id", [...companyIds])
+    ? await supabase
+        .from("companies")
+        .select("id, name")
+        .in("id", [...companyIds])
     : { data: [] };
   const companies = Object.fromEntries((companyRows ?? []).map((c) => [c.id, c.name]));
 

@@ -3,7 +3,12 @@
 import { useState } from "react";
 import { Loader2, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { deleteCatalogueEntryAction, setMappingAction, upsertSectionAction, upsertSizeAction } from "@/features/admin/actions";
+import {
+  deleteCatalogueEntryAction,
+  setMappingAction,
+  upsertSectionAction,
+  upsertSizeAction,
+} from "@/features/admin/actions";
 import type { CatalogueAdmin } from "@/features/admin/queries";
 import { ConfirmButton } from "@/components/shared/confirm-button";
 import { useAction } from "@/components/shared/use-action";
@@ -25,8 +30,8 @@ export function CatalogueAdminView({ data }: { data: CatalogueAdmin }) {
     <div className="grid gap-5">
       {demoCount > 0 && (
         <p className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          {demoCount} catalogue entries are <strong>DEMO</strong> placeholders from the seed data. Replace them with your real
-          item names and sizes (edit, or deactivate and add new ones) before going live.
+          {demoCount} catalogue entries are <strong>DEMO</strong> placeholders from the seed data. Replace them with
+          your real item names and sizes (edit, or deactivate and add new ones) before going live.
         </p>
       )}
       <div className="grid gap-5 lg:grid-cols-2">
@@ -46,7 +51,13 @@ function SectionsCard({ sections }: { sections: Section[] }) {
           <CardTitle>Items (sections)</CardTitle>
           <CardDescription>{sections.length} item(s)</CardDescription>
         </div>
-        <SectionDialog trigger={<Button size="sm"><Plus /> Add item</Button>} />
+        <SectionDialog
+          trigger={
+            <Button size="sm">
+              <Plus /> Add item
+            </Button>
+          }
+        />
       </CardHeader>
       <CardContent>
         <ul className="divide-y rounded-md border">
@@ -58,11 +69,24 @@ function SectionsCard({ sections }: { sections: Section[] }) {
                   {s.is_demo && <Badge variant="amber">DEMO</Badge>}
                   {!s.is_active && <Badge variant="gray">inactive</Badge>}
                 </div>
-                <div className="text-xs text-muted-foreground">{[s.code, s.description].filter(Boolean).join(" · ") || "—"}</div>
+                <div className="text-xs text-muted-foreground">
+                  {[s.code, s.description].filter(Boolean).join(" · ") || "—"}
+                </div>
               </div>
-              <SectionDialog section={s} trigger={<Button size="icon-sm" variant="ghost" title="Edit"><Pencil /></Button>} />
+              <SectionDialog
+                section={s}
+                trigger={
+                  <Button size="icon-sm" variant="ghost" title="Edit">
+                    <Pencil />
+                  </Button>
+                }
+              />
               <ConfirmButton
-                trigger={<Button size="icon-sm" variant="ghost" className="text-destructive" title="Delete"><Trash2 /></Button>}
+                trigger={
+                  <Button size="icon-sm" variant="ghost" className="text-destructive" title="Delete">
+                    <Trash2 />
+                  </Button>
+                }
                 title={`Delete ${s.name}?`}
                 description="Only items never used on an order can be deleted. Otherwise deactivate it."
                 confirmLabel="Delete"
@@ -99,31 +123,60 @@ function SectionDialog({ section, trigger }: { section?: Section; trigger: React
           </DialogHeader>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Item name *</Label>
-              <Input value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} maxLength={120} />
+              <Label htmlFor="catalogue--item-name">Item name *</Label>
+              <Input
+                id="catalogue--item-name"
+                value={f.name}
+                onChange={(e) => setF({ ...f, name: e.target.value })}
+                maxLength={120}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Code</Label>
-              <Input value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} maxLength={40} />
+              <Label htmlFor="catalogue--code">Code</Label>
+              <Input
+                id="catalogue--code"
+                value={f.code}
+                onChange={(e) => setF({ ...f, code: e.target.value })}
+                maxLength={40}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Sort order</Label>
-              <Input inputMode="numeric" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value.replace(/\D/g, "") })} />
+              <Label htmlFor="catalogue--sort-order">Sort order</Label>
+              <Input
+                id="catalogue--sort-order"
+                inputMode="numeric"
+                value={f.sort_order}
+                onChange={(e) => setF({ ...f, sort_order: e.target.value.replace(/\D/g, "") })}
+              />
             </div>
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Description</Label>
-              <Input value={f.description} onChange={(e) => setF({ ...f, description: e.target.value })} maxLength={500} />
+              <Label htmlFor="catalogue--description">Description</Label>
+              <Input
+                id="catalogue--description"
+                value={f.description}
+                onChange={(e) => setF({ ...f, description: e.target.value })}
+                maxLength={500}
+              />
             </div>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="size-4 accent-primary" checked={f.is_active} onChange={(e) => setF({ ...f, is_active: e.target.checked })} />
+              <input
+                type="checkbox"
+                className="size-4 accent-primary"
+                checked={f.is_active}
+                onChange={(e) => setF({ ...f, is_active: e.target.checked })}
+              />
               Active (available for new orders)
             </label>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
             <Button
               disabled={pending || !f.name.trim()}
-              onClick={() => run(() => upsertSectionAction({ ...f, id: section?.id }), { onSuccess: () => setOpen(false) })}
+              onClick={() =>
+                run(() => upsertSectionAction({ ...f, id: section?.id }), { onSuccess: () => setOpen(false) })
+              }
             >
               {pending && <Loader2 className="animate-spin" />} Save
             </Button>
@@ -142,7 +195,13 @@ function SizesCard({ sizes }: { sizes: Size[] }) {
           <CardTitle>Sizes (mm)</CardTitle>
           <CardDescription>{sizes.length} size(s)</CardDescription>
         </div>
-        <SizeDialog trigger={<Button size="sm"><Plus /> Add size</Button>} />
+        <SizeDialog
+          trigger={
+            <Button size="sm">
+              <Plus /> Add size
+            </Button>
+          }
+        />
       </CardHeader>
       <CardContent>
         <ul className="divide-y rounded-md border">
@@ -156,9 +215,20 @@ function SizesCard({ sizes }: { sizes: Size[] }) {
                 </div>
                 {z.label && <div className="text-xs text-muted-foreground">{z.label}</div>}
               </div>
-              <SizeDialog size={z} trigger={<Button size="icon-sm" variant="ghost" title="Edit"><Pencil /></Button>} />
+              <SizeDialog
+                size={z}
+                trigger={
+                  <Button size="icon-sm" variant="ghost" title="Edit">
+                    <Pencil />
+                  </Button>
+                }
+              />
               <ConfirmButton
-                trigger={<Button size="icon-sm" variant="ghost" className="text-destructive" title="Delete"><Trash2 /></Button>}
+                trigger={
+                  <Button size="icon-sm" variant="ghost" className="text-destructive" title="Delete">
+                    <Trash2 />
+                  </Button>
+                }
                 title={`Delete ${z.size_mm} mm?`}
                 description="Only sizes never used on an order can be deleted. Otherwise deactivate it."
                 confirmLabel="Delete"
@@ -194,24 +264,46 @@ function SizeDialog({ size, trigger }: { size?: Size; trigger: React.ReactElemen
           </DialogHeader>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5">
-              <Label>Size (mm) *</Label>
-              <Input inputMode="decimal" value={f.size_mm} onChange={(e) => setF({ ...f, size_mm: e.target.value.replace(/[^0-9.]/g, "") })} />
+              <Label htmlFor="catalogue--size-mm">Size (mm) *</Label>
+              <Input
+                id="catalogue--size-mm"
+                inputMode="decimal"
+                value={f.size_mm}
+                onChange={(e) => setF({ ...f, size_mm: e.target.value.replace(/[^0-9.]/g, "") })}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Sort order</Label>
-              <Input inputMode="numeric" value={f.sort_order} onChange={(e) => setF({ ...f, sort_order: e.target.value.replace(/\D/g, "") })} />
+              <Label htmlFor="catalogue--sort-order-2">Sort order</Label>
+              <Input
+                id="catalogue--sort-order-2"
+                inputMode="numeric"
+                value={f.sort_order}
+                onChange={(e) => setF({ ...f, sort_order: e.target.value.replace(/\D/g, "") })}
+              />
             </div>
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Label</Label>
-              <Input value={f.label} onChange={(e) => setF({ ...f, label: e.target.value })} maxLength={60} />
+              <Label htmlFor="catalogue--label">Label</Label>
+              <Input
+                id="catalogue--label"
+                value={f.label}
+                onChange={(e) => setF({ ...f, label: e.target.value })}
+                maxLength={60}
+              />
             </div>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="size-4 accent-primary" checked={f.is_active} onChange={(e) => setF({ ...f, is_active: e.target.checked })} />
+              <input
+                type="checkbox"
+                className="size-4 accent-primary"
+                checked={f.is_active}
+                onChange={(e) => setF({ ...f, is_active: e.target.checked })}
+              />
               Active
             </label>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>
+              Cancel
+            </Button>
             <Button
               disabled={pending || !(Number(f.size_mm) > 0)}
               onClick={() => run(() => upsertSizeAction({ ...f, id: size?.id }), { onSuccess: () => setOpen(false) })}
@@ -242,14 +334,18 @@ function MappingMatrix({ data }: { data: CatalogueAdmin }) {
       <CardHeader>
         <div>
           <CardTitle>Item × size availability</CardTitle>
-          <CardDescription>Only ticked combinations can be entered on orders. Changes save immediately.</CardDescription>
+          <CardDescription>
+            Only ticked combinations can be entered on orders. Changes save immediately.
+          </CardDescription>
         </div>
       </CardHeader>
       <CardContent className="overflow-x-auto">
         <table className="text-sm">
           <thead>
             <tr>
-              <th className="sticky left-0 bg-card py-2 pr-4 text-left text-xs text-muted-foreground uppercase">Item</th>
+              <th className="sticky left-0 bg-card py-2 pr-4 text-left text-xs text-muted-foreground uppercase">
+                Item
+              </th>
               {data.sizes.map((z) => (
                 <th key={z.id} className="px-2 py-2 text-center text-xs font-medium whitespace-nowrap">
                   {formatNumber(z.size_mm)}

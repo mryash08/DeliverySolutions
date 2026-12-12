@@ -14,9 +14,7 @@ const MISSING_KEY = "File storage is not configured. Set SUPABASE_SECRET_KEY on 
  * Step 1: authorise the upload and hand the browser a short-lived signed URL
  * for a server-chosen path inside the private bucket.
  */
-export async function requestUploadAction(
-  input: unknown,
-): Promise<ActionResult<{ path: string; token: string }>> {
+export async function requestUploadAction(input: unknown): Promise<ActionResult<{ path: string; token: string }>> {
   return runAction(uploadRequestSchema, input, async (v, supabase) => {
     if (!hasAdminKey()) return fail(MISSING_KEY);
     const { data: allowed, error } = await supabase.rpc("can_upload_attachment", { p_order_id: v.orderId });
@@ -54,7 +52,8 @@ export async function registerUploadAction(input: unknown): Promise<ActionResult
       await storage.remove([v.path]);
       return fail(message);
     };
-    if (!(ALLOWED_MIME_TYPES as readonly string[]).includes(mime)) return reject("Only JPG, PNG and PDF files are allowed.");
+    if (!(ALLOWED_MIME_TYPES as readonly string[]).includes(mime))
+      return reject("Only JPG, PNG and PDF files are allowed.");
     if (size <= 0 || size > MAX_FILE_BYTES) return reject("Files must be smaller than 10 MB.");
 
     const { data: blob } = await storage.download(v.path);

@@ -8,7 +8,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: { default: "AluTrack – Aluminium Order & Processing", template: "%s · AluTrack" },
-  description: "Order, supplier allocation, pickup, anodizing / powder coating and delivery tracking for aluminium window makers.",
+  description:
+    "Order, supplier allocation, pickup, anodizing / powder coating and delivery tracking for aluminium window makers.",
 };
 
 export const viewport: Viewport = { themeColor: "#1e2a5a", width: "device-width", initialScale: 1 };

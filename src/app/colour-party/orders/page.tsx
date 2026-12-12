@@ -35,8 +35,14 @@ export default async function ColourPartyOrders({ searchParams }: PageProps<"/co
         dates
         delayedToggle
         selects={[
-          ...(view ? [] : [{ name: "status", label: "Status", options: ORDER_STATUS_OPTIONS.filter((o) => o.value !== "DRAFT") }]),
-          { name: "windowMaker", label: "Window maker", options: windowMakers.map((c) => ({ value: c.id, label: c.name })) },
+          ...(view
+            ? []
+            : [{ name: "status", label: "Status", options: ORDER_STATUS_OPTIONS.filter((o) => o.value !== "DRAFT") }]),
+          {
+            name: "windowMaker",
+            label: "Window maker",
+            options: windowMakers.map((c) => ({ value: c.id, label: c.name })),
+          },
         ]}
       />
       <OrdersTable rows={orders} basePath="/colour-party/orders" show={["windowMaker"]} />

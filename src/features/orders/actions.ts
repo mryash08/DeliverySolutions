@@ -52,7 +52,9 @@ export async function deleteDraftAction(orderId: string) {
     if (files?.length) {
       const { createAdminClient, hasAdminKey, STORAGE_BUCKET } = await import("@/lib/supabase/admin");
       if (hasAdminKey()) {
-        await createAdminClient().storage.from(STORAGE_BUCKET).remove(files.map((f) => f.storage_path));
+        await createAdminClient()
+          .storage.from(STORAGE_BUCKET)
+          .remove(files.map((f) => f.storage_path));
       }
     }
     revalidateApp();

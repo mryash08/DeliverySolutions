@@ -17,6 +17,7 @@ export function QtyInput({
   className?: string;
   "aria-label"?: string;
   disabled?: boolean;
+  id?: string;
 }) {
   const n = Number(value);
   const invalid = value !== "" && (!Number.isInteger(n) || n < 0 || (max !== undefined && n > max));

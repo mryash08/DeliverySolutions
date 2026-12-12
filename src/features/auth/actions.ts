@@ -16,7 +16,9 @@ export async function signInAction(input: unknown, next?: string): Promise<Actio
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
-    return fail(error.code === "email_not_confirmed" ? "Confirm your e-mail address first." : "Invalid e-mail or password.");
+    return fail(
+      error.code === "email_not_confirmed" ? "Confirm your e-mail address first." : "Invalid e-mail or password.",
+    );
   }
   return ok({ redirectTo: safeNext(next) });
 }

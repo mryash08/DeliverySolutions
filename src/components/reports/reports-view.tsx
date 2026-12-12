@@ -14,7 +14,9 @@ export async function ReportsView({ basePath, reportKey }: { basePath: string; r
   const def = getReport(reportKey) ?? REPORTS[0];
   const { rows, columns } = await def.load();
   const totals = columns.map((c) =>
-    c.numeric && !/line|size|length|days/i.test(c.header) ? rows.reduce((s, r) => s + Number(c.value(r) ?? 0), 0) : null,
+    c.numeric && !/line|size|length|days/i.test(c.header)
+      ? rows.reduce((s, r) => s + Number(c.value(r) ?? 0), 0)
+      : null,
   );
   return (
     <>
@@ -67,7 +69,13 @@ export async function ReportsView({ basePath, reportKey }: { basePath: string; r
                     const v = c.value(r);
                     const highlight = c.header === "Picked − received" && Number(v) > 0;
                     return (
-                      <TableCell key={c.header} className={cn(c.numeric && "text-right tabular-nums", highlight && "font-semibold text-destructive")}>
+                      <TableCell
+                        key={c.header}
+                        className={cn(
+                          c.numeric && "text-right tabular-nums",
+                          highlight && "font-semibold text-destructive",
+                        )}
+                      >
                         {c.numeric && typeof v === "number" ? formatNumber(v) : (v ?? "")}
                       </TableCell>
                     );
@@ -88,7 +96,9 @@ export async function ReportsView({ basePath, reportKey }: { basePath: string; r
         </div>
       )}
       {rows.length > PAGE_LIMIT && (
-        <p className="mt-2 text-sm text-muted-foreground">Showing the first {PAGE_LIMIT} rows. Download the CSV for all rows.</p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Showing the first {PAGE_LIMIT} rows. Download the CSV for all rows.
+        </p>
       )}
     </>
   );

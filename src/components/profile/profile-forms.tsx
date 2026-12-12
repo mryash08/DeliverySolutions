@@ -26,7 +26,12 @@ export function CompanyForm({ initial, canEdit }: { initial: CompanyFields; canE
   const field = (key: keyof CompanyFields, label: string, span = false) => (
     <div className={span ? "grid gap-1.5 sm:col-span-2" : "grid gap-1.5"}>
       <Label htmlFor={`p-${key}`}>{label}</Label>
-      <Input id={`p-${key}`} value={f[key]} disabled={!canEdit} onChange={(e) => setF({ ...f, [key]: e.target.value })} />
+      <Input
+        id={`p-${key}`}
+        value={f[key]}
+        disabled={!canEdit}
+        onChange={(e) => setF({ ...f, [key]: e.target.value })}
+      />
     </div>
   );
   return (
@@ -53,7 +58,9 @@ export function CompanyForm({ initial, canEdit }: { initial: CompanyFields; canE
           </Button>
         </div>
       ) : (
-        <p className="text-sm text-muted-foreground sm:col-span-2">Only the company owner or a manager can edit these details.</p>
+        <p className="text-sm text-muted-foreground sm:col-span-2">
+          Only the company owner or a manager can edit these details.
+        </p>
       )}
     </form>
   );
@@ -72,7 +79,12 @@ export function UserForm({ initial }: { initial: { fullName: string; phone: stri
     >
       <div className="grid gap-1.5">
         <Label htmlFor="u-name">Your name</Label>
-        <Input id="u-name" value={f.fullName} onChange={(e) => setF({ ...f, fullName: e.target.value })} maxLength={120} />
+        <Input
+          id="u-name"
+          value={f.fullName}
+          onChange={(e) => setF({ ...f, fullName: e.target.value })}
+          maxLength={120}
+        />
       </div>
       <div className="grid gap-1.5">
         <Label htmlFor="u-phone">Phone</Label>

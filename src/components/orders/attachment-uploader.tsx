@@ -124,7 +124,9 @@ export function AttachmentUploader({
         void uploadFiles(e.dataTransfer.files);
       }}
       className={cn(
-        compact ? "flex flex-wrap items-center gap-2" : "flex flex-col items-center gap-2 rounded-lg border border-dashed bg-muted/30 p-4 text-center",
+        compact
+          ? "flex flex-wrap items-center gap-2"
+          : "flex flex-col items-center gap-2 rounded-lg border border-dashed bg-muted/30 p-4 text-center",
         dragging && "border-primary bg-accent",
       )}
     >
@@ -154,7 +156,13 @@ export function AttachmentUploader({
         <p className="text-sm text-muted-foreground">Drag files here, or choose them. JPG, PNG or PDF up to 10 MB.</p>
       )}
       <div className="flex flex-wrap justify-center gap-2">
-        <Button type="button" variant="outline" size="sm" disabled={Boolean(busy)} onClick={() => inputRef.current?.click()}>
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          disabled={Boolean(busy)}
+          onClick={() => inputRef.current?.click()}
+        >
           {busy ? <Loader2 className="animate-spin" /> : <Upload />}
           {busy ? `Uploading ${busy.length > 18 ? busy.slice(0, 18) + "…" : busy}` : label}
         </Button>

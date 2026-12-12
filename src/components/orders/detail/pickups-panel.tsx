@@ -79,8 +79,8 @@ export function PickupsPanel({
         <div>
           <CardTitle>Pickups</CardTitle>
           <CardDescription>
-            Material is collected in batches from supplier warehouses or the window maker&apos;s workshop. Partial pickups
-            and receipts are tracked per line.
+            Material is collected in batches from supplier warehouses or the window maker&apos;s workshop. Partial
+            pickups and receipts are tracked per line.
           </CardDescription>
         </div>
         {canCreate && (
@@ -194,7 +194,9 @@ function PickupCard({
             <div className="flex items-center gap-2 rounded-md border border-primary/30 bg-primary/5 px-3 py-1.5">
               <KeyRound className="size-4 text-primary" />
               <div>
-                <div className="text-[10px] font-medium text-muted-foreground uppercase">Pickup code — share with driver</div>
+                <div className="text-[10px] font-medium text-muted-foreground uppercase">
+                  Pickup code — share with driver
+                </div>
                 <div className="font-mono text-lg font-semibold tracking-[0.3em]">{b.otp}</div>
               </div>
               {workable && (
@@ -238,7 +240,9 @@ function PickupCard({
                 <td className="py-1.5 pr-2">{i.supplier_name ?? "—"}</td>
                 <td className="py-1.5 pr-2">{i.owner_name ?? companies[i.material_owner_company_id] ?? "—"}</td>
                 <td className="py-1.5 pr-2 text-right tabular-nums">{formatNumber(i.expected_pieces)}</td>
-                <td className="py-1.5 pr-2 text-right tabular-nums">{i.picked_pieces == null ? "—" : formatNumber(i.picked_pieces)}</td>
+                <td className="py-1.5 pr-2 text-right tabular-nums">
+                  {i.picked_pieces == null ? "—" : formatNumber(i.picked_pieces)}
+                </td>
                 <td className="py-1.5 text-right tabular-nums">
                   {i.received_pieces == null ? "—" : formatNumber(i.received_pieces)}
                   {i.picked_pieces != null && i.received_pieces != null && i.received_pieces < i.picked_pieces && (
@@ -282,7 +286,9 @@ function PickupCard({
       {workable && (
         <div className="flex flex-wrap justify-end gap-2 border-t px-4 py-3">
           {isColourParty && open && <AssignDialog batch={b} />}
-          {(isColourParty || isSource) && open && <ConfirmPickupDialog batch={b} needsOtp={b.otp_required && !isSource} />}
+          {(isColourParty || isSource) && open && (
+            <ConfirmPickupDialog batch={b} needsOtp={b.otp_required && !isSource} />
+          )}
           {isColourParty && awaitingReceipt && <ReceiptDialog batch={b} />}
           {(isColourParty || isWindowMaker) && open && (
             <ReasonDialog
@@ -326,7 +332,11 @@ function CreatePickupDialog({
           name: a.supplier_name ?? "Supplier",
         });
       } else {
-        map.set(windowMakerId, { id: windowMakerId, type: "WINDOW_MAKER_WORKSHOP", name: `${windowMakerName} (workshop)` });
+        map.set(windowMakerId, {
+          id: windowMakerId,
+          type: "WINDOW_MAKER_WORKSHOP",
+          name: `${windowMakerName} (workshop)`,
+        });
       }
     }
     return [...map.values()];
@@ -353,7 +363,8 @@ function CreatePickupDialog({
     const s = sources.find((x) => x.id === id);
     const next: Record<string, string> = {};
     for (const a of available) {
-      const matches = s && (s.type === "WINDOW_MAKER_WORKSHOP" || (a.source === "SUPPLIER" && a.supplier_company_id === s.id));
+      const matches =
+        s && (s.type === "WINDOW_MAKER_WORKSHOP" || (a.source === "SUPPLIER" && a.supplier_company_id === s.id));
       if (matches) next[a.id] = String(a.ready_pieces - (a.scheduled_pieces ?? 0));
     }
     setQty(next);
@@ -414,8 +425,9 @@ function CreatePickupDialog({
           </DialogHeader>
           <div className="grid max-h-[60vh] gap-4 overflow-y-auto pr-1">
             <div className="grid gap-1.5">
-              <Label>Pickup from *</Label>
+              <Label htmlFor="pickups-pa-pickup-from">Pickup from *</Label>
               <select
+                id="pickups-pa-pickup-from"
                 className="h-9 rounded-md border border-input bg-white px-2 text-sm"
                 value={sourceId}
                 onChange={(e) => pickSource(e.target.value)}
@@ -433,13 +445,18 @@ function CreatePickupDialog({
                 {lines.map((a) => {
                   const avail = a.ready_pieces - (a.scheduled_pieces ?? 0);
                   return (
-                    <div key={a.id} className="grid gap-2 rounded-md border p-2 sm:grid-cols-[1fr_150px_100px] sm:items-center">
+                    <div
+                      key={a.id}
+                      className="grid gap-2 rounded-md border p-2 sm:grid-cols-[1fr_150px_100px] sm:items-center"
+                    >
                       <div className="min-w-0 text-sm">
                         <div className="truncate font-medium">
-                          #{a.line_no} {a.section_name} · {formatNumber(a.size_mm)} mm · {formatNumber(a.length_feet)} ft
+                          #{a.line_no} {a.section_name} · {formatNumber(a.size_mm)} mm · {formatNumber(a.length_feet)}{" "}
+                          ft
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          {a.source === "OWN_STOCK" ? "Own stock" : a.supplier_name} · {formatNumber(avail)} ready to collect
+                          {a.source === "OWN_STOCK" ? "Own stock" : a.supplier_name} · {formatNumber(avail)} ready to
+                          collect
                         </div>
                       </div>
                       <select
@@ -468,31 +485,70 @@ function CreatePickupDialog({
             )}
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="grid gap-1.5">
-                <Label>Driver / person</Label>
-                <Input value={form.person} onChange={(e) => setForm({ ...form, person: e.target.value })} maxLength={120} />
+                <Label htmlFor="pickups-pa-driver-person">Driver / person</Label>
+                <Input
+                  id="pickups-pa-driver-person"
+                  value={form.person}
+                  onChange={(e) => setForm({ ...form, person: e.target.value })}
+                  maxLength={120}
+                />
               </div>
               <div className="grid gap-1.5">
-                <Label>Phone</Label>
-                <Input inputMode="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} maxLength={20} />
+                <Label htmlFor="pickups-pa-phone">Phone</Label>
+                <Input
+                  id="pickups-pa-phone"
+                  inputMode="tel"
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  maxLength={20}
+                />
               </div>
               <div className="grid gap-1.5">
-                <Label>Vehicle number</Label>
-                <Input value={form.vehicle} onChange={(e) => setForm({ ...form, vehicle: e.target.value })} maxLength={30} />
+                <Label htmlFor="pickups-pa-vehicle-number">Vehicle number</Label>
+                <Input
+                  id="pickups-pa-vehicle-number"
+                  value={form.vehicle}
+                  onChange={(e) => setForm({ ...form, vehicle: e.target.value })}
+                  maxLength={30}
+                />
               </div>
               <div className="grid gap-1.5">
-                <Label>Pickup date &amp; time</Label>
-                <Input type="datetime-local" value={form.when} onChange={(e) => setForm({ ...form, when: e.target.value })} />
+                <Label htmlFor="pickups-pa-pickup-date-amp-time">Pickup date &amp; time</Label>
+                <Input
+                  id="pickups-pa-pickup-date-amp-time"
+                  type="datetime-local"
+                  value={form.when}
+                  onChange={(e) => setForm({ ...form, when: e.target.value })}
+                />
               </div>
               <div className="grid gap-1.5 sm:col-span-2">
-                <Label>Pickup address (defaults to the company address)</Label>
-                <Input value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} maxLength={500} />
+                <Label htmlFor="pickups-pa-pickup-address-defaults-">
+                  Pickup address (defaults to the company address)
+                </Label>
+                <Input
+                  id="pickups-pa-pickup-address-defaults-"
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
+                  maxLength={500}
+                />
               </div>
               <div className="grid gap-1.5 sm:col-span-2">
-                <Label>Remarks</Label>
-                <Textarea value={form.remarks} onChange={(e) => setForm({ ...form, remarks: e.target.value })} rows={2} maxLength={500} />
+                <Label htmlFor="pickups-pa-remarks">Remarks</Label>
+                <Textarea
+                  id="pickups-pa-remarks"
+                  value={form.remarks}
+                  onChange={(e) => setForm({ ...form, remarks: e.target.value })}
+                  rows={2}
+                  maxLength={500}
+                />
               </div>
               <label className="flex items-center gap-2 text-sm sm:col-span-2">
-                <input type="checkbox" className="size-4 accent-primary" checked={otp} onChange={(e) => setOtp(e.target.checked)} />
+                <input
+                  type="checkbox"
+                  className="size-4 accent-primary"
+                  checked={otp}
+                  onChange={(e) => setOtp(e.target.checked)}
+                />
                 Require a pickup code (OTP) from the source to confirm collection
               </label>
             </div>
@@ -502,7 +558,8 @@ function CreatePickupDialog({
               Cancel
             </Button>
             <Button onClick={() => void submit()} disabled={pending || !chosen.length || invalid}>
-              {pending && <Loader2 className="animate-spin" />} Schedule {formatNumber(chosen.reduce((s, a) => s + toInt(qty[a.id]), 0))} pcs
+              {pending && <Loader2 className="animate-spin" />} Schedule{" "}
+              {formatNumber(chosen.reduce((s, a) => s + toInt(qty[a.id]), 0))} pcs
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -530,20 +587,41 @@ function AssignDialog({ batch: b }: { batch: PickupWithItems }) {
           </DialogHeader>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Driver / person *</Label>
-              <Input value={person} onChange={(e) => setPerson(e.target.value)} maxLength={120} />
+              <Label htmlFor="pickups-pa-driver-person-2">Driver / person *</Label>
+              <Input
+                id="pickups-pa-driver-person-2"
+                value={person}
+                onChange={(e) => setPerson(e.target.value)}
+                maxLength={120}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Phone</Label>
-              <Input inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} />
+              <Label htmlFor="pickups-pa-phone-2">Phone</Label>
+              <Input
+                id="pickups-pa-phone-2"
+                inputMode="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                maxLength={20}
+              />
             </div>
             <div className="grid gap-1.5">
-              <Label>Vehicle number</Label>
-              <Input value={vehicle} onChange={(e) => setVehicle(e.target.value)} maxLength={30} />
+              <Label htmlFor="pickups-pa-vehicle-number-2">Vehicle number</Label>
+              <Input
+                id="pickups-pa-vehicle-number-2"
+                value={vehicle}
+                onChange={(e) => setVehicle(e.target.value)}
+                maxLength={30}
+              />
             </div>
             <div className="grid gap-1.5 sm:col-span-2">
-              <Label>Pickup date &amp; time</Label>
-              <Input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} />
+              <Label htmlFor="pickups-pa-pickup-date-amp-time-2">Pickup date &amp; time</Label>
+              <Input
+                id="pickups-pa-pickup-date-amp-time-2"
+                type="datetime-local"
+                value={when}
+                onChange={(e) => setWhen(e.target.value)}
+              />
             </div>
           </div>
           <DialogFooter>
@@ -594,7 +672,9 @@ function ConfirmPickupDialog({ batch: b, needsOtp }: { batch: PickupWithItems; n
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Confirm pickup {b.batch_number}</DialogTitle>
-            <DialogDescription>Enter the pieces actually loaded. Shortfalls stay available for another pickup.</DialogDescription>
+            <DialogDescription>
+              Enter the pieces actually loaded. Shortfalls stay available for another pickup.
+            </DialogDescription>
           </DialogHeader>
           <div className="grid gap-2">
             {b.items.map((i) => (
@@ -603,14 +683,19 @@ function ConfirmPickupDialog({ batch: b, needsOtp }: { batch: PickupWithItems; n
                   #{i.line_no} {i.section_name} {formatNumber(i.size_mm)} mm × {formatNumber(i.length_feet)} ft
                   <span className="text-muted-foreground"> (expected {i.expected_pieces})</span>
                 </span>
-                <QtyInput value={qty[i.id] ?? ""} max={i.expected_pieces} onChange={(v) => setQty({ ...qty, [i.id]: v })} />
+                <QtyInput
+                  value={qty[i.id] ?? ""}
+                  max={i.expected_pieces}
+                  onChange={(v) => setQty({ ...qty, [i.id]: v })}
+                />
               </div>
             ))}
           </div>
           {needsOtp && (
             <div className="grid gap-1.5">
-              <Label>Pickup code from {b.source_company_name} *</Label>
+              <Label htmlFor="pickups-pa-pickup-code-from">Pickup code from {b.source_company_name} *</Label>
               <Input
+                id="pickups-pa-pickup-code-from"
                 inputMode="numeric"
                 autoComplete="one-time-code"
                 value={otp}
@@ -620,8 +705,14 @@ function ConfirmPickupDialog({ batch: b, needsOtp }: { batch: PickupWithItems; n
             </div>
           )}
           <div className="grid gap-1.5">
-            <Label>Remarks</Label>
-            <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={2} maxLength={500} />
+            <Label htmlFor="pickups-pa-remarks-2">Remarks</Label>
+            <Textarea
+              id="pickups-pa-remarks-2"
+              value={remarks}
+              onChange={(e) => setRemarks(e.target.value)}
+              rows={2}
+              maxLength={500}
+            />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>
@@ -682,13 +773,23 @@ function ReceiptDialog({ batch: b }: { batch: PickupWithItems }) {
                   #{i.line_no} {i.section_name} {formatNumber(i.size_mm)} mm
                   <span className="text-muted-foreground"> (picked {i.picked_pieces ?? 0})</span>
                 </span>
-                <QtyInput value={qty[i.id] ?? ""} max={i.picked_pieces ?? 0} onChange={(v) => setQty({ ...qty, [i.id]: v })} />
+                <QtyInput
+                  value={qty[i.id] ?? ""}
+                  max={i.picked_pieces ?? 0}
+                  onChange={(v) => setQty({ ...qty, [i.id]: v })}
+                />
               </div>
             ))}
           </div>
           <div className="grid gap-1.5">
-            <Label>Remarks (damage, shortage…)</Label>
-            <Textarea value={remarks} onChange={(e) => setRemarks(e.target.value)} rows={2} maxLength={500} />
+            <Label htmlFor="pickups-pa-remarks-damage-shortage">Remarks (damage, shortage…)</Label>
+            <Textarea
+              id="pickups-pa-remarks-damage-shortage"
+              value={remarks}
+              onChange={(e) => setRemarks(e.target.value)}
+              rows={2}
+              maxLength={500}
+            />
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setOpen(false)}>

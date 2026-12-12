@@ -16,10 +16,15 @@ const VIEWS: Record<string, { title: string; filters: () => AllocationFilters }>
   pending: { title: "Pending confirmation", filters: () => ({ statuses: ["PENDING"] }) },
   accepted: {
     title: "Accepted orders",
-    filters: () => ({ statuses: ["ACCEPTED", "PARTIALLY_ACCEPTED", "READY_FOR_PICKUP", "PARTIALLY_PICKED", "PICKED_UP", "CLOSED"] }),
+    filters: () => ({
+      statuses: ["ACCEPTED", "PARTIALLY_ACCEPTED", "READY_FOR_PICKUP", "PARTIALLY_PICKED", "PICKED_UP", "CLOSED"],
+    }),
   },
   rejected: { title: "Rejected orders", filters: () => ({ statuses: ["REJECTED"] }) },
-  ready: { title: "Material ready for pickup", filters: () => ({ statuses: ["READY_FOR_PICKUP", "PARTIALLY_PICKED"] }) },
+  ready: {
+    title: "Material ready for pickup",
+    filters: () => ({ statuses: ["READY_FOR_PICKUP", "PARTIALLY_PICKED"] }),
+  },
 };
 
 export default async function SupplierAllocations({ searchParams }: PageProps<"/supplier/allocations">) {

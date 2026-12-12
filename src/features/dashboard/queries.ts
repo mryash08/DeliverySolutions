@@ -30,7 +30,11 @@ export const ORDER_GROUPS = {
 } satisfies Record<string, OrderStatus[]>;
 
 /** Counts orders visible to the current user (RLS) for each status group. */
-export async function countOrdersByStatus(): Promise<{ byStatus: Partial<Record<OrderStatus, number>>; delayed: number; total: number }> {
+export async function countOrdersByStatus(): Promise<{
+  byStatus: Partial<Record<OrderStatus, number>>;
+  delayed: number;
+  total: number;
+}> {
   const supabase = await createClient();
   const [{ data }, delayed] = await Promise.all([
     supabase.from("orders").select("status").limit(20000),
@@ -59,11 +63,15 @@ export async function listAllocations(filters: AllocationFilters = {}) {
   const supabase = await createClient();
   let query = supabase.from("allocation_overview").select("*").order("created_at", { ascending: false });
   if (filters.statuses?.length) query = query.in("status", filters.statuses);
-  if (filters.sinceHours) query = query.gte("created_at", new Date(Date.now() - filters.sinceHours * 3600_000).toISOString());
+  if (filters.sinceHours)
+    query = query.gte("created_at", new Date(Date.now() - filters.sinceHours * 3600_000).toISOString());
   if (filters.supplierId) query = query.eq("supplier_company_id", filters.supplierId);
   if (filters.q) {
     const q = filters.q.replace(/[%,()*]/g, " ").trim();
-    if (q) query = query.or(`order_number.ilike.%${q}%,window_maker_name.ilike.%${q}%,section_name.ilike.%${q}%,supplier_name.ilike.%${q}%`);
+    if (q)
+      query = query.or(
+        `order_number.ilike.%${q}%,window_maker_name.ilike.%${q}%,section_name.ilike.%${q}%,supplier_name.ilike.%${q}%`,
+      );
   }
   const { data, error } = await query.limit(filters.limit ?? 500);
   if (error) console.error("listAllocations", error);
@@ -88,7 +96,9 @@ export type PickupListRow = Tables["pickup_batches"]["Row"] & {
   received: number;
 };
 
-export async function listPickups(filters: { statuses?: PickupStatus[]; q?: string; limit?: number } = {}): Promise<PickupListRow[]> {
+export async function listPickups(
+  filters: { statuses?: PickupStatus[]; q?: string; limit?: number } = {},
+): Promise<PickupListRow[]> {
   const supabase = await createClient();
   let query = supabase
     .from("pickup_batches")
@@ -117,13 +127,21 @@ export async function listPickups(filters: { statuses?: PickupStatus[]; q?: stri
   });
 }
 
-export type DeliveryListRow = Tables["deliveries"]["Row"] & { order_number: string | null; window_maker_name: string | null; pieces: number };
+export type DeliveryListRow = Tables["deliveries"]["Row"] & {
+  order_number: string | null;
+  window_maker_name: string | null;
+  pieces: number;
+};
 
-export async function listDeliveries(filters: { statuses?: DeliveryStatus[]; limit?: number } = {}): Promise<DeliveryListRow[]> {
+export async function listDeliveries(
+  filters: { statuses?: DeliveryStatus[]; limit?: number } = {},
+): Promise<DeliveryListRow[]> {
   const supabase = await createClient();
   let query = supabase
     .from("deliveries")
-    .select("*, orders(order_number), wm:companies!deliveries_window_maker_company_id_fkey(name), delivery_items(pieces)")
+    .select(
+      "*, orders(order_number), wm:companies!deliveries_window_maker_company_id_fkey(name), delivery_items(pieces)",
+    )
     .order("dispatched_at", { ascending: false });
   if (filters.statuses?.length) query = query.in("status", filters.statuses);
   const { data, error } = await query.limit(filters.limit ?? 300);
