@@ -92,12 +92,14 @@ const isBlank = (r: EntryRow) => !r.sectionId && !r.sizeId && !r.lengthFeet && !
 
 type SaveState = "idle" | "dirty" | "saving" | "saved" | "error";
 
+const NO_ATTACHMENTS: AttachmentItem[] = [];
+
 export function OrderEntryForm({
   sections,
   sizes,
   colourParties,
   initial,
-  attachments = [],
+  attachments = NO_ATTACHMENTS,
   currentUserId,
   currentCompanyId,
 }: {
@@ -124,6 +126,12 @@ export function OrderEntryForm({
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [files, setFiles] = useState<AttachmentItem[]>(attachments);
+  // A server refresh (after upload/delete revalidation) passes a fresh list: adopt it.
+  const [prevAttachments, setPrevAttachments] = useState(attachments);
+  if (attachments !== prevAttachments) {
+    setPrevAttachments(attachments);
+    setFiles(attachments);
+  }
 
   const idemKey = useRef(newIdempotencyKey());
   const orderIdRef = useRef<string | null>(initial?.orderId ?? null);
