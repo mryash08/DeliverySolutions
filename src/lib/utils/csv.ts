@@ -4,7 +4,7 @@ function escapeCell(value: string | number | boolean | null | undefined): string
   if (value === null || value === undefined) return "";
   let s = String(value);
   // Protect against CSV/formula injection when opened in Excel.
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  if (typeof value === "string" && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   if (/[",\n\r]/.test(s)) s = `"${s.replace(/"/g, '""')}"`;
   return s;
 }
